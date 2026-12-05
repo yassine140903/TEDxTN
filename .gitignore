@@ -1,0 +1,52 @@
+# --- Local-only files (project instructions, private notes) ---
+.local/
+
+# --- Data: CC BY-NC-ND 4.0, never commit audio or anything derived from it ---
+data/
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.webm
+*.mkv
+*.parquet
+*.arrow
+*.npy
+*.npz
+
+# --- Model checkpoints and training artifacts ---
+checkpoints/
+runs/
+wandb/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+results/**/checkpoint-*/
+
+# --- Hugging Face / caches ---
+.cache/
+hf_cache/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+
+# --- Secrets ---
+.env
+*.token
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
