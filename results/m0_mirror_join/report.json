@@ -1,0 +1,70 @@
+{
+  "mirror": "Hediske/tedxtn-tunisian-segmented",
+  "revision": "8eef268bba217bfa2b59b742d472738a1946122f",
+  "splits": [
+    {
+      "split": "train",
+      "mirror_files": [
+        "train-00000-of-00005.parquet",
+        "train-00001-of-00005.parquet",
+        "train-00002-of-00005.parquet",
+        "train-00003-of-00005.parquet",
+        "train-00004-of-00005.parquet"
+      ],
+      "mirror_rows": 15322,
+      "official_rows": 15702,
+      "mirror_duplicate_keys": 0,
+      "matched": 15321,
+      "matched_within_1ms": 240,
+      "ambiguous_1ms": 0,
+      "mirror_only": 1,
+      "mirror_only_empty_sentence": 1,
+      "official_only": 381,
+      "text_exact": 15321,
+      "text_mismatch": 0,
+      "duration_mismatch": 0,
+      "official_only_by_talk": {
+        "Le_Maghreb_TEDxCarthage_Nabil_Karoui": 250,
+        "My_Problem_With_Dichotomies_TEDxCarthage_Tarek_Cheniti": 131
+      }
+    },
+    {
+      "split": "dev",
+      "mirror_files": [
+        "validation-00000-of-00001.parquet"
+      ],
+      "mirror_rows": 731,
+      "official_rows": 731,
+      "mirror_duplicate_keys": 0,
+      "matched": 731,
+      "matched_within_1ms": 9,
+      "ambiguous_1ms": 0,
+      "mirror_only": 0,
+      "mirror_only_empty_sentence": 0,
+      "official_only": 0,
+      "text_exact": 731,
+      "text_mismatch": 0,
+      "duration_mismatch": 0,
+      "official_only_by_talk": {}
+    },
+    {
+      "split": "test",
+      "mirror_files": [
+        "test-00000-of-00001.parquet"
+      ],
+      "mirror_rows": 842,
+      "official_rows": 842,
+      "mirror_duplicate_keys": 0,
+      "matched": 842,
+      "matched_within_1ms": 18,
+      "ambiguous_1ms": 0,
+      "mirror_only": 0,
+      "mirror_only_empty_sentence": 0,
+      "official_only": 0,
+      "text_exact": 842,
+      "text_mismatch": 0,
+      "duration_mismatch": 0,
+      "official_only_by_talk": {}
+    }
+  ]
+}
