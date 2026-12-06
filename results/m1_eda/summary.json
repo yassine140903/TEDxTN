@@ -1,0 +1,206 @@
+{
+  "splits": {
+    "train": {
+      "official_rows": 15703,
+      "asr_segments": 15702,
+      "empty_transcription_rows": 1,
+      "st_segments": 15692,
+      "talks": 97,
+      "hours": 22.67,
+      "duration_s": {
+        "mean": 5.2,
+        "p10": 1.24,
+        "median": 3.94,
+        "p90": 10.91,
+        "max": 31.48
+      },
+      "segments_over_30s": 4,
+      "segments_under_1s": 1005,
+      "segments_per_talk": {
+        "mean": 161.88,
+        "p10": 72.6,
+        "median": 149.0,
+        "p90": 253.8,
+        "max": 386.0
+      },
+      "minutes_per_talk": {
+        "mean": 14.02,
+        "p10": 7.07,
+        "median": 14.87,
+        "p90": 19.99,
+        "max": 23.71
+      },
+      "words_per_segment_normalized": {
+        "mean": 13.1,
+        "p10": 3.0,
+        "median": 10.0,
+        "p90": 28.0,
+        "max": 97.0
+      },
+      "tokens": 205752,
+      "token_share_by_script": {
+        "arabic": 79.4,
+        "latin": 20.6,
+        "other": 0.0
+      },
+      "segments_with_latin_token_pct": 51.8,
+      "vocabulary_types": 30080,
+      "translation_words_per_segment": {
+        "mean": 15.79,
+        "p10": 4.0,
+        "median": 12.0,
+        "p90": 33.0,
+        "max": 115.0
+      },
+      "en_to_tn_word_ratio": 1.2
+    },
+    "dev": {
+      "official_rows": 731,
+      "asr_segments": 731,
+      "empty_transcription_rows": 0,
+      "st_segments": 730,
+      "talks": 5,
+      "hours": 1.13,
+      "duration_s": {
+        "mean": 5.58,
+        "p10": 1.55,
+        "median": 4.87,
+        "p90": 10.89,
+        "max": 19.91
+      },
+      "segments_over_30s": 0,
+      "segments_under_1s": 29,
+      "segments_per_talk": {
+        "mean": 146.2,
+        "p10": 120.4,
+        "median": 140.0,
+        "p90": 174.6,
+        "max": 185.0
+      },
+      "minutes_per_talk": {
+        "mean": 13.59,
+        "p10": 11.6,
+        "median": 13.69,
+        "p90": 15.34,
+        "max": 15.48
+      },
+      "words_per_segment_normalized": {
+        "mean": 15.39,
+        "p10": 4.0,
+        "median": 13.0,
+        "p90": 30.0,
+        "max": 82.0
+      },
+      "tokens": 11249,
+      "token_share_by_script": {
+        "arabic": 75.6,
+        "latin": 24.4,
+        "other": 0.0
+      },
+      "segments_with_latin_token_pct": 72.8,
+      "vocabulary_types": 3426,
+      "translation_words_per_segment": {
+        "mean": 18.3,
+        "p10": 5.0,
+        "median": 16.0,
+        "p90": 34.0,
+        "max": 82.0
+      },
+      "en_to_tn_word_ratio": 1.19,
+      "unseen_in_train": {
+        "type_pct": 25.3,
+        "token_pct": 9.8,
+        "unseen_tokens_latin_pct": 35.6
+      }
+    },
+    "test": {
+      "official_rows": 842,
+      "asr_segments": 842,
+      "empty_transcription_rows": 0,
+      "st_segments": 841,
+      "talks": 6,
+      "hours": 1.24,
+      "duration_s": {
+        "mean": 5.32,
+        "p10": 1.7,
+        "median": 4.43,
+        "p90": 10.22,
+        "max": 20.25
+      },
+      "segments_over_30s": 0,
+      "segments_under_1s": 29,
+      "segments_per_talk": {
+        "mean": 140.33,
+        "p10": 104.5,
+        "median": 134.5,
+        "p90": 182.0,
+        "max": 194.0
+      },
+      "minutes_per_talk": {
+        "mean": 12.44,
+        "p10": 9.27,
+        "median": 13.04,
+        "p90": 15.01,
+        "max": 15.26
+      },
+      "words_per_segment_normalized": {
+        "mean": 14.05,
+        "p10": 4.0,
+        "median": 12.0,
+        "p90": 28.0,
+        "max": 64.0
+      },
+      "tokens": 11833,
+      "token_share_by_script": {
+        "arabic": 66.7,
+        "latin": 33.3,
+        "other": 0.0
+      },
+      "segments_with_latin_token_pct": 74.5,
+      "vocabulary_types": 3616,
+      "translation_words_per_segment": {
+        "mean": 16.24,
+        "p10": 5.0,
+        "median": 14.0,
+        "p90": 31.0,
+        "max": 66.0
+      },
+      "en_to_tn_word_ratio": 1.15,
+      "unseen_in_train": {
+        "type_pct": 25.1,
+        "token_pct": 9.6,
+        "unseen_tokens_latin_pct": 42.7
+      }
+    }
+  },
+  "latin_pct_per_talk": {
+    "train": {
+      "mean": 20.31,
+      "p10": 4.28,
+      "median": 18.3,
+      "p90": 40.22,
+      "max": 65.72
+    },
+    "dev": {
+      "mean": 25.08,
+      "p10": 18.35,
+      "median": 20.84,
+      "p90": 35.2,
+      "max": 41.11
+    },
+    "test": {
+      "mean": 34.53,
+      "p10": 14.82,
+      "median": 26.25,
+      "p90": 62.51,
+      "max": 68.12
+    }
+  },
+  "talks_shared_between_splits": 0,
+  "hesitations": {
+    "tokens": 5474,
+    "pct_of_tokens": 2.39,
+    "distinct_forms": 1
+  },
+  "normalization_changed_token_pct": 12.07
+}
