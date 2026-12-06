@@ -65,3 +65,49 @@ the segment is kept as released.
 ## Reproducing
 
 _To be filled in._ Training runs on Google Colab; local machine is for data prep, EDA and scoring.
+
+## Whisper runs
+
+Whisper-small zero-shot and fine-tuned, for ASR (`--task transcribe`) and end-to-end speech translation
+(`--task translate`, audio to English). Code: `src/segments.py` (official segments + audio), `src/whisper.py`
+(model, collator, batched generation), `src/runs.py` (run writing and scoring, shared with rescoring). Runs need a GPU:
+use `colab/whisper_runs.ipynb` on Colab or Kaggle (it installs `requirements-train.txt`, which pins
+transformers/accelerate/huggingface_hub and leaves torch to the platform).
+
+```
+python scripts/fetch_official_csvs.py && python scripts/fetch_mirror.py        # data (once per machine)
+
+# zero-shot or fine-tuned inference on dev and/or test; --model takes a hub name or a local checkpoint folder
+python scripts/whisper_infer.py --split dev,test --task transcribe --results-dir <results>
+python scripts/whisper_infer.py --model <runs>/asr_ft/best --split dev --task transcribe
+
+# fine-tuning: time a few steps first, then run (re-running the same command resumes)
+python scripts/whisper_finetune.py --task transcribe --output-dir <runs>/asr_timing --max-steps 60 --eval-steps 30 --save-steps 30 --eval-limit 64
+python scripts/whisper_finetune.py --task transcribe --output-dir <runs>/asr_ft --max-steps <N>
+
+# rescore any predictions.csv without a GPU (also used for the MT cascade)
+python scripts/score_predictions.py --predictions <results>/<run>/predictions.csv --task transcribe
+```
+
+- **Targets** are the official texts, raw. Normalization happens only at scoring (`src/normalize.py`, D-006).
+- **Train filters** (train only): segments longer than 30 s and labels over 448 tokens are dropped, and the counts are
+  saved in `config.json`. Dev and test are never filtered; every dev/test segment must have audio.
+- **Fine-tuning recipe** is the `RECIPE` block at the top of `scripts/whisper_finetune.py` (agreed defaults). The best
+  checkpoint is chosen on dev: normalized WER for transcribe, "ours" BLEU for translate. Test is never touched by
+  training.
+- **Resume and checkpoints:** `--resume auto` (default) continues from the newest `checkpoint-N` in `--output-dir`;
+  `--resume none` refuses a folder that already has checkpoints. Checkpoint rotation keeps the newest and the best
+  checkpoint whatever `--save-total-limit` says. With `--push-to-hub` (private repo, token from `HF_TOKEN`) a fresh
+  session restores `last-checkpoint` from the hub.
+
+Results layout (`results/<run_name>/`, or the Drive / `/kaggle/working` folder you pass as `--results-dir`):
+
+| File | Content |
+|---|---|
+| `predictions.csv` | `audio_filename,start,end,duration,ref,hyp` (UTF-8) |
+| `config.json` | every argument, model and commit, decoding, split, counts, seed, git commit and dirty flag, library versions, GPU, UTC time, wall time |
+| `scores.json` | transcribe: `asr` (WER/CER raw and normalized) and `script_breakdown`; translate: `bleu` (paper and ours, chrF) |
+| `per_utterance.csv`, `per_talk.csv` | transcribe only; per-talk rates are sum(errors) / sum(reference units) |
+
+A fine-tuning folder also has `eval_predictions/step-N.csv` (the dev predictions behind every evaluation),
+`log_history.json`, `timing.json`, `summary.json` and `best/`.
