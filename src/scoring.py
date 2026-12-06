@@ -11,11 +11,23 @@ Corpus-level WER/CER = (sum of S+D+I over utterances) / (sum of reference units)
 i.e. a micro-average, which is what jiwer computes on a batch. Utterances whose
 reference is empty (after the view's preprocessing) cannot define an error rate;
 they are skipped and counted in ``n_skipped_empty_ref``.
+
+Inputs are read by POSITION (a pandas Series with a gapped index is fine). A missing
+hypothesis (None / NaN, e.g. an empty CSV cell) is scored as the empty string, i.e.
+all deletions, never dropped; it is counted in ``n_missing_hyp``. Missing references
+become "" and are skipped like any empty reference.
+
+BLEU/chrF setups: the official reference translations contain no punctuation but are
+cased, while model outputs will be punctuated. Both setups therefore strip punctuation
+from refs and hyps; they differ only in case-sensitivity (``"paper"`` keeps case,
+``"ours"`` lowercases), so the gap measures how much of the error is capitalization.
 """
 
 from __future__ import annotations
 
 from typing import Callable, Iterable, Sequence
+
+import importlib.metadata
 
 import jiwer
 import pandas as pd
@@ -25,10 +37,29 @@ from sacrebleu.metrics import BLEU, CHRF
 from src.normalize import DEFAULT_STEPS, collapse_whitespace, normalize, script_of, strip_punctuation
 
 SCRIPTS = ("arabic", "latin", "other")
+JIWER_VERSION = importlib.metadata.version("jiwer")   # jiwer has no __version__
 
 
 def _check_lengths(refs: Sequence, hyps: Sequence) -> None:
     assert len(refs) == len(hyps), f"refs/hyps length mismatch: {len(refs)} vs {len(hyps)}"
+
+
+def _is_missing(x) -> bool:
+    """None, float/numpy NaN, or pandas NA (string-dtype columns use pd.NA, not NaN)."""
+    return x is None or (not isinstance(x, str) and bool(pd.isna(x)))
+
+
+def _clean_text(x) -> str:
+    """None/NaN -> "", anything else -> str(x)."""
+    return "" if _is_missing(x) else str(x)
+
+
+def _prepare(refs: Sequence, hyps: Sequence) -> tuple[list[str], list[str], int]:
+    """Positional lists of str (None/NaN refs -> ""), and the number of missing hyps."""
+    refs, hyps = list(refs), list(hyps)
+    _check_lengths(refs, hyps)
+    n_missing = sum(_is_missing(h) for h in hyps)
+    return [_clean_text(r) for r in refs], [_clean_text(h) for h in hyps], n_missing
 
 
 def _rate(errors: int, total: int) -> float | None:
@@ -96,11 +127,13 @@ def asr_scores(refs: Sequence[str], hyps: Sequence[str],
     ``cer_include_spaces=False`` (default): CER ignores spaces, so word-boundary
     errors only affect WER. Set True to count spaces as characters.
     """
-    _check_lengths(refs, hyps)
+    refs, hyps, n_missing = _prepare(refs, hyps)
     steps = tuple(normalize_steps)
     views = {"raw": _raw_view, "normalized": _norm_view(steps)}
     out: dict = {
+        "jiwer_version": JIWER_VERSION,
         "n_utterances": len(refs),
+        "n_missing_hyp": n_missing,
         "normalize_steps": list(steps),
         "cer_include_spaces": cer_include_spaces,
     }
@@ -118,16 +151,21 @@ def per_utterance_asr(refs: Sequence[str], hyps: Sequence[str], ids: Sequence | 
     Also keeps error and reference counts so that groups (e.g. per talk) can be
     aggregated correctly as sum(errors)/sum(ref) rather than a mean of rates.
     Columns: id, ref, hyp, ref_norm, hyp_norm, then for each view in {raw, norm}:
-    wer_*, cer_*, word_errors_*, ref_words_*, char_errors_*, ref_chars_*.
+    wer_*, cer_*, word_errors_*, ref_words_*, char_errors_*, ref_chars_*; plus the boolean
+    ``hyp_missing`` (hypothesis was None/NaN; scored as empty).
     """
-    _check_lengths(refs, hyps)
+    hyps = list(hyps)   # read once: a generator would be exhausted by the missing check
+    hyp_missing = [_is_missing(h) for h in hyps]
+    refs, hyps, _ = _prepare(refs, hyps)
     if ids is not None:
+        ids = list(ids)   # positional, even for a pandas Series with a non-default index
         assert len(ids) == len(refs), f"ids length mismatch: {len(ids)} vs {len(refs)}"
     steps = tuple(normalize_steps)
     norm = _norm_view(steps)
     rows = []
     for i, (ref, hyp) in enumerate(zip(refs, hyps)):
         row = {"id": i if ids is None else ids[i], "ref": ref, "hyp": hyp,
+               "hyp_missing": hyp_missing[i],
                "ref_norm": norm(ref), "hyp_norm": norm(hyp)}
         for suffix, (r, h) in {"raw": (_raw_view(ref), _raw_view(hyp)),
                                "norm": (row["ref_norm"], row["hyp_norm"])}.items():
@@ -152,18 +190,24 @@ def per_utterance_asr(refs: Sequence[str], hyps: Sequence[str], ids: Sequence | 
 
 def script_breakdown(refs: Sequence[str], hyps: Sequence[str],
                      normalize_steps: Iterable[str] = DEFAULT_STEPS) -> dict:
-    """Word error rate split by the script of the REFERENCE token (normalized text).
+    """Error breakdown by the script of the REFERENCE token (normalized text).
 
     For every reference token the jiwer word alignment says whether it was
     correct, substituted or deleted; tokens are grouped by ``script_of``. Per script:
-    ``n`` (ref tokens), ``correct``, ``substituted``, ``deleted`` and
-    ``error_rate`` = 100*(S+D)/n. Insertions have no reference token, so they are
-    reported separately, grouped by the script of the inserted HYPOTHESIS token.
+    ``n`` (ref tokens), ``correct``, ``substituted``, ``deleted``,
+    ``sub_del_rate`` = 100*(S+D)/n, ``inserted`` (inserted HYPOTHESIS tokens of that
+    script) and ``ins_rate`` = 100*inserted/n (None if n == 0).
+
+    These are NOT a WER: ``sub_del_rate`` leaves out insertions, and ``ins_rate`` divides
+    insertions by the reference tokens of the script of the inserted token (an insertion
+    has no reference token, so its script is that of the hypothesis token). The
+    per-script rates therefore do not add up to the corpus WER. The top-level
+    ``insertions`` dict has the same insertion counts plus a total.
     """
-    _check_lengths(refs, hyps)
+    refs, hyps, n_missing = _prepare(refs, hyps)
     steps = tuple(normalize_steps)
     prep = _norm_view(steps)
-    ref_stats = {s: {"n": 0, "correct": 0, "substituted": 0, "deleted": 0} for s in SCRIPTS}
+    ref_stats = {s: {"n": 0, "correct": 0, "substituted": 0, "deleted": 0, "inserted": 0} for s in SCRIPTS}
     ins = {s: 0 for s in SCRIPTS}
     n_scored = 0
     for ref, hyp in zip(refs, hyps):
@@ -182,10 +226,14 @@ def script_breakdown(refs: Sequence[str], hyps: Sequence[str],
             elif chunk.type == "insert":
                 for tok in hyp_toks[chunk.hyp_start_idx:chunk.hyp_end_idx]:
                     ins[script_of(tok)] += 1
-    for stats in ref_stats.values():
-        stats["error_rate"] = _rate(stats["substituted"] + stats["deleted"], stats["n"])
+    for script, stats in ref_stats.items():
+        stats["inserted"] = ins[script]
+        stats["sub_del_rate"] = _rate(stats["substituted"] + stats["deleted"], stats["n"])
+        stats["ins_rate"] = _rate(stats["inserted"], stats["n"])
     return {
+        "jiwer_version": JIWER_VERSION,
         "normalize_steps": list(steps),
+        "n_missing_hyp": n_missing,
         "n_scored": n_scored,
         "n_skipped_empty_ref": len(refs) - n_scored,
         "ref_tokens": ref_stats,
@@ -198,7 +246,7 @@ def script_breakdown(refs: Sequence[str], hyps: Sequence[str],
 # --------------------------------------------------------------------------- #
 
 def _remove_punctuation(text: str) -> str:
-    """Punctuation removal for the 'paper' setup (case is kept)."""
+    """Punctuation removal (case is kept); used by both BLEU setups."""
     return collapse_whitespace(strip_punctuation(text))
 
 
@@ -217,18 +265,25 @@ def _bleu_chrf(refs: Sequence[str], hyps: Sequence[str]) -> dict:
 def bleu_scores(refs: Sequence[str], hyps: Sequence[str]) -> dict:
     """Corpus BLEU and chrF under two setups (one reference per segment).
 
+    The official references have no punctuation at all but are cased, whereas model
+    outputs will be punctuated, so both setups strip punctuation from refs and hyps
+    and use sacrebleu defaults (13a tokenization). They differ only in case:
+
     * ``"paper"``  -- our reading of the paper's "sacreBLEU, truecased, punctuation
-      removed" (agreed 2026-12-06, D-006): punctuation removed from refs and hyps, case
-      KEPT (no lowercasing), sacrebleu default 13a tokenization. (We do not truecase
-      ourselves: we assume the text is already cased as written.)
-    * ``"ours"``   -- plain sacrebleu defaults on the untouched detokenized text.
+      removed" (agreed 2026-12-06, D-006): case KEPT (we do not truecase ourselves: we
+      assume the text is already cased as written).
+    * ``"ours"``   -- same, but refs and hyps are also lowercased. The gap to ``"paper"``
+      measures how much of the error is capitalization.
+
+    ``n_missing_hyp`` counts None/NaN hypotheses (scored as empty strings).
     """
-    _check_lengths(refs, hyps)
+    refs, hyps, n_missing = _prepare(refs, hyps)
     paper_refs = [_remove_punctuation(r) for r in refs]
     paper_hyps = [_remove_punctuation(h) for h in hyps]
     return {
         "n_segments": len(refs),
+        "n_missing_hyp": n_missing,
         "sacrebleu_version": sacrebleu.__version__,
         "paper": _bleu_chrf(paper_refs, paper_hyps),
-        "ours": _bleu_chrf(refs, hyps),
+        "ours": _bleu_chrf([r.lower() for r in paper_refs], [h.lower() for h in paper_hyps]),
     }

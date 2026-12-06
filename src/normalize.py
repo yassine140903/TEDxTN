@@ -23,10 +23,15 @@ from typing import Callable, Iterable
 # Individual normalization steps (each: str -> str)
 # --------------------------------------------------------------------------- #
 
-# Arabic harakat U+064B-U+0652, superscript alef U+0670, tatweel U+0640.
-# U+0653 (maddah above) is deliberately NOT removed: it is part of ``آ`` when the
-# text is in decomposed form, and NFKC recomposes it anyway.
-_DIACRITICS_RE = re.compile("[ً-ْٰـ]")
+# Arabic-script blocks, used both for diacritic removal and for script identification.
+_ARABIC_RANGES = ((0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))
+_TATWEEL = chr(0x0640)   # category Lm, not Mn, so it is listed explicitly
+
+
+def _in_arabic_blocks(ch: str) -> bool:
+    cp = ord(ch)
+    return any(lo <= cp <= hi for lo, hi in _ARABIC_RANGES)
+
 
 _ALEF_VARIANTS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا"})
 _TA_MARBUTA = str.maketrans({"ة": "ه"})
@@ -45,8 +50,8 @@ _APOSTROPHES = "'’‘ʼ`´"
 
 
 def _is_punct(ch: str) -> bool:
-    """True for any Unicode punctuation (category P*), ASCII punctuation or apostrophe-like char."""
-    return unicodedata.category(ch).startswith("P") or ch in string.punctuation or ch in _APOSTROPHES
+    """True for any Unicode punctuation (P*) or symbol (Sc, Sk, Sm, So), ASCII punctuation or apostrophe-like char."""
+    return unicodedata.category(ch)[0] in "PS" or ch in string.punctuation or ch in _APOSTROPHES
 
 
 def nfkc(text: str) -> str:
@@ -54,9 +59,27 @@ def nfkc(text: str) -> str:
     return unicodedata.normalize("NFKC", text)
 
 
+def remove_format_chars(text: str) -> str:
+    """Delete invisible format characters (Unicode category Cf).
+
+    Covers ZWNJ/ZWJ/ZWSP (U+200B-U+200D), LRM/RLM (U+200E/F), bidi embeddings and
+    isolates (U+202A-E, U+2066-9), BOM (U+FEFF), etc.
+    """
+    return "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+
+
 def remove_diacritics(text: str) -> str:
-    """Remove Arabic diacritics (U+064B-0652, U+0670) and tatweel (U+0640)."""
-    return _DIACRITICS_RE.sub("", text)
+    """Remove every combining mark (category Mn) in the Arabic blocks, plus tatweel U+0640.
+
+    This covers harakat, superscript alef, hamza above/below, Quranic annotation marks, etc.
+    Note: this runs after ``nfkc`` in the default recipe, and NFKC composes alef + hamza/maddah
+    into the letters أ إ آ (category Lo), which therefore survive; a leftover combining
+    mark that did not compose (e.g. hamza below on a non-alef letter) is a stray mark and is removed.
+    """
+    return "".join(
+        ch for ch in text
+        if ch != _TATWEEL and not (_in_arabic_blocks(ch) and unicodedata.category(ch) == "Mn")
+    )
 
 
 def unify_alef(text: str) -> str:
@@ -90,7 +113,7 @@ def lowercase_latin(text: str) -> str:
 
 
 def strip_punctuation(text: str) -> str:
-    """Replace punctuation (Arabic ، ؛ ؟, Latin, Unicode P*, ASCII symbols) by a space.
+    """Replace punctuation (Arabic ، ؛ ؟, Latin, Unicode P* and S*, ASCII symbols) by a space.
 
     Choices (documented because they affect scores):
       * punctuation becomes a SPACE, not nothing, so ``peut-être`` -> ``peut être``
@@ -98,6 +121,8 @@ def strip_punctuation(text: str) -> str:
       * an apostrophe BETWEEN two letters/digits is kept (typographic variants are
         mapped to ASCII ``'``), so French ``l'école`` stays ONE token ``l'école``;
         a leading/trailing apostrophe is removed;
+      * every Unicode symbol (Sc currency, Sk modifier, Sm math, So other) also counts
+        as punctuation, so ``20€`` -> ``20`` and ``25°`` -> ``25``;
       * decimal separators are not special-cased: ``3.5`` -> ``3 5``.
     """
     out = []
@@ -157,6 +182,7 @@ def remove_hesitations(text: str, patterns: Iterable[str] = HESITATION_PATTERNS)
 
 STEPS: dict[str, Callable[[str], str]] = {
     "nfkc": nfkc,
+    "remove_format_chars": remove_format_chars,
     "remove_diacritics": remove_diacritics,
     "remove_hesitations": remove_hesitations,
     "unify_alef": unify_alef,
@@ -171,6 +197,7 @@ STEPS: dict[str, Callable[[str], str]] = {
 
 DEFAULT_STEPS: tuple[str, ...] = (
     "nfkc",
+    "remove_format_chars",
     "remove_diacritics",
     "unify_alef",
     "unify_persian_letters",
@@ -184,6 +211,11 @@ DEFAULT_STEPS: tuple[str, ...] = (
 Left out on purpose: ``unify_ta_marbuta`` / ``unify_alef_maqsura`` (merge distinct
 words, more debatable) and ``remove_hesitations`` (changes what counts as an error).
 ``collapse_whitespace`` is last so the spaces left by punctuation removal are tidied.
+
+Steps added after review, also agreed with the user on 2026-12-06 (D-006): ``remove_format_chars``
+(invisible Cf characters such as ZWNJ/RLM), ``remove_diacritics`` covering all Arabic combining
+marks (not only harakat), and ``strip_punctuation`` treating Unicode symbols (currency, degree...)
+as punctuation.
 """
 
 
@@ -210,12 +242,8 @@ def normalize(text: str, steps: Iterable[str] = DEFAULT_STEPS) -> str:
 # Script identification (for the code-switching breakdown)
 # --------------------------------------------------------------------------- #
 
-_ARABIC_RANGES = ((0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))
-
-
 def _letter_script(ch: str) -> str:
-    cp = ord(ch)
-    if any(lo <= cp <= hi for lo, hi in _ARABIC_RANGES):
+    if _in_arabic_blocks(ch):
         return "arabic"
     if unicodedata.name(ch, "").startswith("LATIN"):
         return "latin"

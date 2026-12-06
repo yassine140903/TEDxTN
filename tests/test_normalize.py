@@ -4,7 +4,7 @@ import pytest
 
 from src.normalize import (
     DEFAULT_STEPS, STEPS, collapse_whitespace, lowercase_latin, normalize, normalize_digits,
-    nfkc, remove_diacritics, remove_hesitations, script_of, strip_punctuation,
+    nfkc, remove_diacritics, remove_format_chars, remove_hesitations, script_of, strip_punctuation,
     unify_alef, unify_alef_maqsura, unify_ta_marbuta,
 )
 
@@ -104,3 +104,32 @@ def test_unify_persian_letters():
     from src.normalize import normalize, unify_persian_letters
     assert unify_persian_letters("کتاب یا") == "كتاب يا"
     assert normalize("شکون ی") == normalize("شكون ي")
+
+
+def test_remove_format_chars():
+    lrm, rlm, zwnj, zwsp, bom = (chr(c) for c in (0x200E, 0x200F, 0x200C, 0x200B, 0xFEFF))
+    assert remove_format_chars(f"ab{lrm}c{zwnj}d{zwsp}{bom}") == "abcd"
+    assert normalize(f"bon{rlm}jour") == "bonjour"
+    assert normalize("كت" + zwnj + "اب") == "كتاب"      # ZWNJ inside an Arabic word
+    steps = list(DEFAULT_STEPS)
+    assert steps.index("remove_format_chars") == steps.index("nfkc") + 1
+
+
+def test_remove_diacritics_all_arabic_combining_marks():
+    hamza_below, quranic, maddah = chr(0x0655), chr(0x06DA), chr(0x0653)
+    assert remove_diacritics("ب" + hamza_below) == "ب"   # hamza below on a non-alef letter
+    assert remove_diacritics("ب" + quranic) == "ب"       # Quranic annotation mark
+    assert remove_diacritics("ب" + maddah) == "ب"        # stray maddah above
+    assert remove_diacritics("abc é") == "abc é"         # non-Arabic text untouched
+
+
+def test_alef_with_maddah_survives_nfkc_then_remove_diacritics():
+    alef_madda = chr(0x0622)
+    assert remove_diacritics(nfkc(alef_madda)) == alef_madda
+    assert remove_diacritics(nfkc(chr(0x0627) + chr(0x0653))) == alef_madda   # decomposed form composes first
+
+
+def test_strip_punctuation_treats_symbols_as_punctuation():
+    for text in ("20" + chr(0x20AC), "20$", "25" + chr(0x00B0)):
+        assert collapse_whitespace(strip_punctuation(text)) == text[:2]
+    assert normalize("5 + 5 = 10 " + chr(0x00A9)) == "5 5 10"

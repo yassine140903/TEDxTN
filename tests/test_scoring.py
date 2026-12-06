@@ -3,6 +3,7 @@
 import math
 
 import jiwer
+import pandas as pd
 import pytest
 
 from src.scoring import asr_scores, bleu_scores, per_utterance_asr, script_breakdown
@@ -101,6 +102,42 @@ def test_empty_hypothesis_counts_as_all_deletions():
     assert s["raw"]["word_deletions"] == 3
 
 
+def test_missing_hypotheses_none_and_nan_score_as_all_deletions():
+    s = asr_scores(["a b c", "d e", "f g"], [None, float("nan"), "f g"])
+    assert s["n_missing_hyp"] == 2
+    assert s["n_utterances"] == 3
+    for view in ("raw", "normalized"):
+        assert s[view]["n_scored"] == 3
+        assert s[view]["word_deletions"] == 5
+        assert s[view]["word_insertions"] == 0
+        assert s[view]["wer"] == pytest.approx(100 * 5 / 7)
+    assert asr_scores(["a"], ["a"])["n_missing_hyp"] == 0
+
+
+def test_missing_hypotheses_in_other_functions():
+    refs, hyps = ["a b", "c d"], [None, float("nan")]
+    df = per_utterance_asr(refs, hyps)
+    assert list(df["hyp_missing"]) == [True, True]
+    assert list(df["word_errors_raw"]) == [2, 2]
+    assert list(per_utterance_asr(["a"], ["a"])["hyp_missing"]) == [False]
+    b = script_breakdown(refs, hyps)
+    assert b["n_missing_hyp"] == 2
+    assert b["ref_tokens"]["latin"]["deleted"] == 4
+    assert bleu_scores(EN_REFS, [None, "", float("nan")])["n_missing_hyp"] == 2
+
+
+def test_missing_references_are_skipped_not_crashing():
+    s = asr_scores(["a b", None, float("nan")], ["a b", "x", "y"])
+    assert s["raw"]["n_scored"] == 1
+    assert s["raw"]["n_skipped_empty_ref"] == 2
+    assert s["n_missing_hyp"] == 0
+
+
+def test_jiwer_version_is_recorded():
+    assert isinstance(asr_scores(["a"], ["a"])["jiwer_version"], str)
+    assert isinstance(script_breakdown(["a"], ["a"])["jiwer_version"], str)
+
+
 def test_length_mismatch_asserts():
     for fn in (asr_scores, per_utterance_asr, script_breakdown, bleu_scores):
         with pytest.raises(AssertionError):
@@ -134,6 +171,21 @@ def test_per_utterance_default_ids_and_aggregation_matches_corpus():
     assert corpus == pytest.approx(asr_scores(refs, hyps)["normalized"]["wer"])
 
 
+def test_pandas_series_with_gapped_index_is_read_by_position():
+    idx = [9, 2, 5]
+    refs = pd.Series(["a b", "c d", "e f"], index=idx)
+    hyps = pd.Series(["a b", "c x", None], index=idx)
+    ids = pd.Series(["u0", "u1", "u2"], index=idx)
+    df = per_utterance_asr(refs, hyps, ids=ids)
+    assert list(df["id"]) == ["u0", "u1", "u2"]
+    assert list(df["ref"]) == ["a b", "c d", "e f"]
+    assert list(df["wer_raw"]) == [0.0, 50.0, 100.0]
+    assert list(df["hyp_missing"]) == [False, False, True]
+    # the other functions also go by position
+    assert asr_scores(refs, hyps)["raw"]["word_deletions"] == 2
+    assert script_breakdown(refs, hyps)["n_missing_hyp"] == 1
+
+
 # ------------------------------------------------------ script breakdown -----
 
 def test_script_breakdown_mixed_arabic_french():
@@ -143,21 +195,24 @@ def test_script_breakdown_mixed_arabic_french():
     ar, lat = b["ref_tokens"]["arabic"], b["ref_tokens"]["latin"]
     # Arabic ref tokens: 4; one deleted (الى in utterance 2)
     assert (ar["n"], ar["correct"], ar["substituted"], ar["deleted"]) == (4, 3, 0, 1)
-    assert ar["error_rate"] == 25.0
+    assert ar["sub_del_rate"] == 25.0
+    assert (ar["inserted"], ar["ins_rate"]) == (0, 0.0)
     # Latin ref tokens: 4; "le" -> "la" substituted once
     assert (lat["n"], lat["correct"], lat["substituted"], lat["deleted"]) == (4, 3, 1, 0)
-    assert lat["error_rate"] == 25.0
+    assert lat["sub_del_rate"] == 25.0
+    assert (lat["inserted"], lat["ins_rate"]) == (1, 25.0)   # "demain": 1 insertion / 4 latin ref tokens
     # "demain" inserted, attributed to the hypothesis token's script
     assert b["insertions"] == {"arabic": 0, "latin": 1, "other": 0, "total": 1}
     assert b["ref_tokens"]["other"]["n"] == 0
-    assert b["ref_tokens"]["other"]["error_rate"] is None
+    assert b["ref_tokens"]["other"]["sub_del_rate"] is None
+    assert b["ref_tokens"]["other"]["ins_rate"] is None
 
 
 def test_script_breakdown_uses_normalization():
     b = script_breakdown(["Le marche"], ["le marche"])
-    assert b["ref_tokens"]["latin"]["error_rate"] == 0.0
+    assert b["ref_tokens"]["latin"]["sub_del_rate"] == 0.0
     b_raw = script_breakdown(["Le marche"], ["le marche"], normalize_steps=())
-    assert b_raw["ref_tokens"]["latin"]["error_rate"] == 50.0
+    assert b_raw["ref_tokens"]["latin"]["sub_del_rate"] == 50.0
 
 
 def test_script_breakdown_skips_empty_refs():
@@ -174,17 +229,19 @@ def test_bleu_is_100_for_identical_text_in_both_setups():
         assert s[setup]["chrf"] == pytest.approx(100.0)
 
 
-def test_paper_setup_ignores_punctuation_but_ours_does_not():
+def test_both_setups_ignore_punctuation():
     hyps = [r + "." for r in EN_REFS]
     s = bleu_scores(EN_REFS, hyps)
     assert s["paper"]["bleu"] == pytest.approx(100.0)
-    assert s["ours"]["bleu"] < 100.0
+    assert s["ours"]["bleu"] == pytest.approx(100.0)
 
 
-def test_paper_setup_keeps_case():
+def test_capitalization_only_difference_lowers_paper_but_not_ours():
     hyps = [r.capitalize() for r in EN_REFS]
     s = bleu_scores(EN_REFS, hyps)
     assert s["paper"]["bleu"] < 100.0
+    assert s["ours"]["bleu"] == pytest.approx(100.0)
+    assert s["ours"]["chrf"] == pytest.approx(100.0)
 
 
 def test_bleu_signatures_present_and_single_reference():
@@ -194,3 +251,12 @@ def test_bleu_signatures_present_and_single_reference():
         assert "tok:13a" in s[setup]["bleu_signature"]
         assert s[setup]["chrf_signature"].startswith("nrefs:1")
     assert s["n_segments"] == 3
+
+
+def test_pandas_na_and_generators_are_handled():
+    import pandas as pd
+    hyps = pd.Series(["a b", pd.NA], dtype="string")
+    s = asr_scores(["a b", "c d"], hyps)
+    assert s["n_missing_hyp"] == 1 and s["raw"]["word_deletions"] == 2
+    df = per_utterance_asr(["a b", "c d"], (h for h in ["a b", None]))
+    assert list(df["hyp_missing"]) == [False, True]
