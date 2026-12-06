@@ -218,9 +218,9 @@ def bleu_scores(refs: Sequence[str], hyps: Sequence[str]) -> dict:
     """Corpus BLEU and chrF under two setups (one reference per segment).
 
     * ``"paper"``  -- our reading of the paper's "sacreBLEU, truecased, punctuation
-      removed": punctuation removed from refs and hyps, case KEPT (no lowercasing),
-      sacrebleu default 13a tokenization. (We do not truecase ourselves: we assume
-      the text is already cased as written.)
+      removed" (agreed 2026-12-06, D-006): punctuation removed from refs and hyps, case
+      KEPT (no lowercasing), sacrebleu default 13a tokenization. (We do not truecase
+      ourselves: we assume the text is already cased as written.)
     * ``"ours"``   -- plain sacrebleu defaults on the untouched detokenized text.
     """
     _check_lengths(refs, hyps)
