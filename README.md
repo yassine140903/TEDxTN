@@ -72,7 +72,10 @@ Whisper-small zero-shot and fine-tuned, for ASR (`--task transcribe`) and end-to
 (`--task translate`, audio to English). Code: `src/segments.py` (official segments + audio), `src/whisper.py`
 (model, collator, batched generation), `src/runs.py` (run writing and scoring, shared with rescoring). Runs need a GPU:
 use `colab/whisper_runs.ipynb` on Colab or Kaggle (it installs `requirements-train.txt`, which pins
-transformers/accelerate/huggingface_hub and leaves torch to the platform).
+transformers/accelerate/huggingface_hub and leaves torch to the platform). The fine-tunes are run with
+`colab/kaggle_train_both.ipynb`: one Kaggle session with two T4s, the ASR fine-tune on one GPU and the speech-translation
+fine-tune on the other, each followed by dev/test scoring of its best checkpoint and the matching zero-shot run. Each job
+sees a single GPU, so the batch size is the recipe's.
 
 ```
 python scripts/fetch_official_csvs.py && python scripts/fetch_mirror.py        # data (once per machine)
