@@ -1,0 +1,5 @@
+pandas
+pyarrow
+jiwer
+sacrebleu
+yt-dlp
