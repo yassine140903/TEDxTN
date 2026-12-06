@@ -44,7 +44,7 @@ def main() -> None:
         bad = j[(j["status"] == "matched") & ~j["text_exact"]]
         for _, row in bad.head(5).iterrows():
             print(f"  MISMATCH {row[KEY].tolist()}\n    official: {row['transcription']}\n    mirror:   {row['sentence']}")
-        k = j[KEY + ["status", "text_exact", "parquet", "row"]].copy()
+        k = j[KEY + ["status", "text_exact", "source", "parquet", "row"]].copy()
         k.insert(0, "split", split)
         keys.append(k)
 

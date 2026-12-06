@@ -22,7 +22,7 @@ import pandas as pd  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
 
 from src.data import KEY, join_split  # noqa: E402
-from src.mirror import DEFAULT_DIR, join_mirror  # noqa: E402
+from src.mirror import join_mirror  # noqa: E402
 
 OUT = REPO_ROOT / "data" / "spotcheck"
 SHARES = {"train": 0.6, "dev": 0.2, "test": 0.2}
@@ -65,7 +65,7 @@ def main() -> None:
         tr, _ = join_split(split)
         sel = sel.merge(tr[KEY + ["translation"]], on=KEY, how="left")
         for parquet, g in sel.groupby("parquet"):
-            audio = pq.read_table(DEFAULT_DIR / "data" / parquet, columns=["audio.bytes"]).column(0)
+            audio = pq.read_table(REPO_ROOT / parquet, columns=["audio.bytes"]).column(0)
             for _, r in g.iterrows():
                 b = audio[int(r["row"])].as_py()
                 b = b["bytes"] if isinstance(b, dict) else b

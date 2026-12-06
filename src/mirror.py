@@ -18,6 +18,7 @@ from src.data import KEY, TALK, TIME_DECIMALS, asr_segments
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DIR = REPO_ROOT / "data" / "mirrors" / "hediske"
+REBUILT_DIR = REPO_ROOT / "data" / "youtube" / "segments"  # talks the mirror lacks, from download_audio.py
 MIRROR_REPO = "Hediske/tedxtn-tunisian-segmented"
 MIRROR_REVISION = "8eef268bba217bfa2b59b742d472738a1946122f"
 SPLIT_FILES = {"train": "train-*.parquet", "dev": "validation-*.parquet", "test": "test-*.parquet"}
@@ -31,17 +32,28 @@ def parse_audio_path(path: str) -> tuple[str, float, float]:
     return talk, int(start_ms) / 1000, int(end_ms) / 1000
 
 
-def load_mirror_meta(split: str, data_dir: Path = DEFAULT_DIR) -> pd.DataFrame:
-    """Mirror rows without audio bytes: parquet file, row index in file, key, sentence, duration."""
+def segment_files(split: str, data_dir: Path = DEFAULT_DIR, include_rebuilt: bool = True) -> list[Path]:
+    """Mirror parquet files for `split`, plus the talks rebuilt by `scripts/download_audio.py` (D-005)."""
     files = sorted((Path(data_dir) / "data").glob(SPLIT_FILES[split]))
     if not files:
         raise FileNotFoundError(f"no mirror parquet files for {split} in {data_dir}")
+    if include_rebuilt:
+        files += sorted((REBUILT_DIR / split).glob("*.parquet"))
+    return files
+
+
+def load_mirror_meta(split: str, data_dir: Path = DEFAULT_DIR, include_rebuilt: bool = True) -> pd.DataFrame:
+    """Segment rows without audio bytes: parquet file (repo-relative), row index in file, key, sentence, duration.
+
+    Same schema for mirror files and rebuilt talks; `source` says which one a row came from.
+    """
     parts = []
-    for f in files:
+    for f in segment_files(split, data_dir, include_rebuilt):
         # selecting the nested field reads only the file names, not the audio bytes; it comes back as "path"
         t = pq.read_table(f, columns=["audio.path", "sentence", "duration"])
         df = pd.DataFrame({
-            "parquet": f.name,
+            "parquet": f.resolve().relative_to(REPO_ROOT).as_posix(),
+            "source": "rebuilt" if REBUILT_DIR in f.resolve().parents else "mirror",
             "row": range(t.num_rows),
             "path": t.column("path").to_pylist(),
             "sentence": t.column("sentence").to_pylist(),
@@ -62,6 +74,7 @@ class MirrorJoinReport:
     split: str
     mirror_files: list[str]
     mirror_rows: int
+    rebuilt_rows: int
     official_rows: int
     mirror_duplicate_keys: int
     matched: int
@@ -102,9 +115,10 @@ def _snap_to_official(mir: pd.DataFrame, off: pd.DataFrame) -> tuple[pd.DataFram
     return mir, len(unique), ambiguous
 
 
-def join_mirror(split: str, mirror_dir: Path = DEFAULT_DIR) -> tuple[pd.DataFrame, MirrorJoinReport]:
-    """Outer-join mirror rows to official ASR segments on the key, allowing a 1 ms timestamp difference."""
-    mir = load_mirror_meta(split, mirror_dir)
+def join_mirror(split: str, mirror_dir: Path = DEFAULT_DIR,
+                include_rebuilt: bool = True) -> tuple[pd.DataFrame, MirrorJoinReport]:
+    """Outer-join segment rows to official ASR segments on the key, allowing a 1 ms timestamp difference."""
+    mir = load_mirror_meta(split, mirror_dir, include_rebuilt)
     off = asr_segments(split)
     dups = int(mir.duplicated(KEY).sum())
     mir, snapped, ambiguous = _snap_to_official(mir, off)
@@ -116,7 +130,8 @@ def join_mirror(split: str, mirror_dir: Path = DEFAULT_DIR) -> tuple[pd.DataFram
     report = MirrorJoinReport(
         split=split,
         mirror_files=sorted(mir["parquet"].unique().tolist()),
-        mirror_rows=len(mir),
+        mirror_rows=int((mir["source"] == "mirror").sum()),
+        rebuilt_rows=int((mir["source"] == "rebuilt").sum()),
         official_rows=len(off),
         mirror_duplicate_keys=dups,
         matched=int(both.sum()),

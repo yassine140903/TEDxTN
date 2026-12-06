@@ -5,35 +5,36 @@
     {
       "split": "train",
       "mirror_files": [
-        "train-00000-of-00005.parquet",
-        "train-00001-of-00005.parquet",
-        "train-00002-of-00005.parquet",
-        "train-00003-of-00005.parquet",
-        "train-00004-of-00005.parquet"
+        "data/mirrors/hediske/data/train-00000-of-00005.parquet",
+        "data/mirrors/hediske/data/train-00001-of-00005.parquet",
+        "data/mirrors/hediske/data/train-00002-of-00005.parquet",
+        "data/mirrors/hediske/data/train-00003-of-00005.parquet",
+        "data/mirrors/hediske/data/train-00004-of-00005.parquet",
+        "data/youtube/segments/train/Le_Maghreb_TEDxCarthage_Nabil_Karoui.parquet",
+        "data/youtube/segments/train/My_Problem_With_Dichotomies_TEDxCarthage_Tarek_Cheniti.parquet"
       ],
       "mirror_rows": 15322,
+      "rebuilt_rows": 381,
       "official_rows": 15702,
       "mirror_duplicate_keys": 0,
-      "matched": 15321,
+      "matched": 15702,
       "matched_within_1ms": 240,
       "ambiguous_1ms": 0,
       "mirror_only": 1,
       "mirror_only_empty_sentence": 1,
-      "official_only": 381,
-      "text_exact": 15321,
+      "official_only": 0,
+      "text_exact": 15702,
       "text_mismatch": 0,
       "duration_mismatch": 0,
-      "official_only_by_talk": {
-        "Le_Maghreb_TEDxCarthage_Nabil_Karoui": 250,
-        "My_Problem_With_Dichotomies_TEDxCarthage_Tarek_Cheniti": 131
-      }
+      "official_only_by_talk": {}
     },
     {
       "split": "dev",
       "mirror_files": [
-        "validation-00000-of-00001.parquet"
+        "data/mirrors/hediske/data/validation-00000-of-00001.parquet"
       ],
       "mirror_rows": 731,
+      "rebuilt_rows": 0,
       "official_rows": 731,
       "mirror_duplicate_keys": 0,
       "matched": 731,
@@ -50,9 +51,10 @@
     {
       "split": "test",
       "mirror_files": [
-        "test-00000-of-00001.parquet"
+        "data/mirrors/hediske/data/test-00000-of-00001.parquet"
       ],
       "mirror_rows": 842,
+      "rebuilt_rows": 0,
       "official_rows": 842,
       "mirror_duplicate_keys": 0,
       "matched": 842,
