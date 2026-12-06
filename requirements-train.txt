@@ -1,0 +1,7 @@
+# Training / inference on Colab and Kaggle: pip install -r requirements-train.txt
+# torch is deliberately NOT pinned: Colab and Kaggle ship a CUDA build that matches their driver, and pip would
+# replace it. transformers 5.26 needs torch >= 2.6 (both platforms have it).
+-r requirements.txt
+transformers==5.26.0
+accelerate==1.16.0
+huggingface_hub==2.4.0
