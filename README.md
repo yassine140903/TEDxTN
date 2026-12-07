@@ -13,7 +13,26 @@ code-switching.
 
 ## Status
 
-Early setup. No results yet. Nothing in this README is a measured number.
+- **Done:** data pipeline and mirror verification (M0), scoring and normalization (M1), Whisper-small zero-shot and
+  fine-tuned for ASR and end-to-end speech translation, scored on dev and test (M2).
+- **Next:** cascade (ASR → text MT) and oracle cascade, error analysis, notebooks 01 and 02.
+
+### Measured so far (Whisper-small)
+
+Every number below is copied from `results/m2_whisper/<run>/scores.json`; each run folder also has its
+`predictions.csv` and `config.json` (model, decoding, data counts, seed, git commit). WER/CER are normalized (`src/normalize.py`;
+raw is 0.2–0.4 points higher for the fine-tuned model, 1.2–1.6 for zero-shot); BLEU "ours" is case-insensitive, "paper" is case-sensitive, both without punctuation.
+
+| Model | Task | Dev | Test |
+|---|---|---|---|
+| zero-shot | ASR, WER / CER | 110.99 / 83.67 | 119.35 / 93.68 |
+| fine-tuned (step 2,500) | ASR, WER / CER | 37.27 / 17.20 | 36.33 / 18.50 |
+| zero-shot | ST, BLEU ours / paper | 4.85 / 4.58 | 6.35 / 5.93 |
+| fine-tuned (step 1,500) | ST, BLEU ours / paper | 18.30 / 17.42 | 19.97 / 18.90 |
+
+Both fine-tunes: Whisper-small, 2,500 steps of effective batch 32 (~5 epochs), one Kaggle T4 each; the checkpoint was
+picked automatically on dev (normalized WER for ASR, BLEU "ours" for ST). Training curves and the dev predictions behind
+every evaluation are in `results/m2_whisper/training/`. Test was scored once per model and used for nothing else.
 
 ## Layout
 
