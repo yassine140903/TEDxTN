@@ -1,0 +1,18 @@
+{
+  "global_step": 2500,
+  "best_model_checkpoint": "/kaggle/working/runs/st_ft/checkpoint-1500",
+  "best_metric": {
+    "name": "bleu_ours",
+    "value": 18.382034434254287
+  },
+  "timing": {
+    "n_timed_steps": 2487,
+    "sec_per_step": 4.667,
+    "steps_per_epoch": 491,
+    "hours_per_epoch": 0.64,
+    "hours_for_max_steps": 3.24,
+    "note": "excludes evaluation and checkpoint-saving time"
+  },
+  "finished_utc": "2026-12-07T10:04:06Z",
+  "wall_time_s": 13627.9
+}

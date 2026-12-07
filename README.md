@@ -33,6 +33,11 @@ not. The official Hugging Face repo ships only CSVs and a URL list. Audio is reb
 converting to 16 kHz mono WAV and cutting segments from the CSV timestamps (`scripts/download_audio.py`); a verified
 community mirror is used for speed (see below).
 
+The prediction files under `results/` (`predictions.csv`, `per_utterance.csv`, `eval_predictions/`) quote the official
+dev/test transcriptions and English translations unchanged, as references next to each model output, so every reported
+number can be re-checked. That text belongs to the TEDxTN corpus (Bougares et al., `fbougares/TEDxTN`), CC BY-NC-ND 4.0,
+and is reproduced here for non-commercial research use with attribution.
+
 The official `train/dev/test` splits are talk-level and speaker-disjoint and are used as-is.
 
 ### Audio mirror provenance
