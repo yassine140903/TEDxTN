@@ -1,0 +1,28 @@
+{
+  "task": "translate",
+  "n_segments": 730,
+  "n_empty_hyp": 0,
+  "bleu": {
+    "n_segments": 730,
+    "n_missing_hyp": 0,
+    "sacrebleu_version": "2.6.0",
+    "paper": {
+      "bleu": 13.286684866583329,
+      "bleu_bp": 0.9905976851498856,
+      "bleu_sys_len": 13232,
+      "bleu_ref_len": 13357,
+      "chrf": 40.90024055723362,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+      "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+    },
+    "ours": {
+      "bleu": 14.24674495395909,
+      "bleu_bp": 0.9905976851498856,
+      "bleu_sys_len": 13232,
+      "bleu_ref_len": 13357,
+      "chrf": 41.866189207386014,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+      "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+    }
+  }
+}
