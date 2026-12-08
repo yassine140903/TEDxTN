@@ -6,6 +6,7 @@ A run lives in `results/<run_name>/`:
     scores.json       transcribe: {"asr": asr_scores, "script_breakdown": ...}   translate: {"bleu": bleu_scores}
     per_utterance.csv one row per segment with its errors              (transcribe only)
     per_talk.csv      per-talk WER/CER = sum(errors) / sum(reference units), NOT a mean of per-segment rates
+    comet.json, comet_segments.csv   translate only, added later by scripts/comet_score.py (not written here)
 
 This module never imports torch or transformers, so rescoring works on any machine.
 """
@@ -34,6 +35,8 @@ TASKS = ("transcribe", "translate")
 # files this module writes into a run dir; only these are removed when a run is overwritten
 SCORE_FILES = ("scores.json", "per_utterance.csv", "per_talk.csv")
 RUN_FILES = ("predictions.csv", "config.json") + SCORE_FILES
+# written next to a run by scripts/comet_score.py; they describe the predictions, so a rewrite of the run removes them
+COMET_FILES = ("comet.json", "comet_segments.csv")
 LIBRARIES = ("torch", "transformers", "accelerate", "jiwer", "sacrebleu", "pandas", "huggingface_hub")
 
 
@@ -187,7 +190,8 @@ def write_run(run_dir: Path, preds: pd.DataFrame, task: str, config: dict, overw
     run_dir = Path(run_dir)
     check_run_dir(run_dir, overwrite)
     run_dir.mkdir(parents=True, exist_ok=True)
-    (run_dir / "config.json").unlink(missing_ok=True)
+    for f in ("config.json",) + COMET_FILES:   # new predictions: COMET scores of the old ones would be stale
+        (run_dir / f).unlink(missing_ok=True)
     write_predictions(preds, run_dir / "predictions.csv")
     scores = write_scores(run_dir, preds, task, overwrite=True)
     write_json(run_dir / "config.json", config)
