@@ -1,0 +1,57 @@
+{
+  "talk_overlap": {
+    "train-dev": [],
+    "train-test": [],
+    "dev-test": []
+  },
+  "video_overlap": [],
+  "speaker_overlap": [
+    {
+      "split": "dev",
+      "talk": "Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB",
+      "speaker": "Gahaf_Tounsi",
+      "train_talks": [
+        "Dare_to_be_free_Gahaf_Tounsi_at_TEDxIHECCarthage"
+      ]
+    },
+    {
+      "split": "test",
+      "talk": "Be_the_woman_you_always_wanted_to_be_Sarah_Arbi_TEDxJendoubaVille",
+      "speaker": "Sarah_Arbi",
+      "train_talks": [
+        "Demain_sera_un_jour_meilleur_Sarah_Arbi_at_TEDxCarthage"
+      ]
+    },
+    {
+      "split": "test",
+      "talk": "TEDx_Ooreedo_Nizar",
+      "speaker": "Nizar",
+      "train_talks": [
+        "Entre_savoir_faire_et_faire_savoir_Nizar_Chaari_TEDxThyna",
+        "Moi_Je_Reussi_ou_japprends_Nizar_Chaari_TEDxAPBS",
+        "Selfies_and_Stories_NIZAR_CHAARI_TEDxCarthage"
+      ]
+    }
+  ],
+  "text_overlap": {
+    "normalization": "src.normalize.normalize (default steps)",
+    "long_words": 5,
+    "dev": {
+      "n_segments": 731,
+      "n_in_train": 15,
+      "n_in_train_long": 0,
+      "pct_in_train": 2.05
+    },
+    "test": {
+      "n_segments": 842,
+      "n_in_train": 21,
+      "n_in_train_long": 0,
+      "pct_in_train": 2.49
+    }
+  },
+  "n_talks": {
+    "train": 97,
+    "dev": 5,
+    "test": 6
+  }
+}

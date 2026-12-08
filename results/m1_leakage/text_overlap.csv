@@ -1,0 +1,37 @@
+split,audio_filename,start,end,n_words,transcription
+dev,Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana,10.303,10.919,1,باهي
+dev,Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana,47.284,48.32,1,باهي
+dev,Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana,495.725,496.585,1,باهي
+dev,Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana,595.637,596.537,1,باهي
+dev,Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana,758.815,759.528,1,كيفاش
+dev,We_live_until_we_die_and_we_dont_live_while_I_am_dead_inside_Mohamed_Ali_Ben_Hadji_TEDxUniversityofCarthage,786.475,787.196,1,أي
+dev,Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB,20.965,21.697,1,آم
+dev,Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB,308.18,309.36,1,آ
+dev,Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB,408.855,409.485,1,آم
+dev,Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB,444.306,445.23,1,آم
+dev,Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB,630.572,631.81,1,آ
+dev,Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB,699.075,700.133,1,و
+dev,Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB,702.228,702.67,1,باهي
+dev,Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB,827.277,827.908,2,merci beaucoup
+dev,Obstacles_what_obstacles_Dhouha_Boukadi_at_TEDxCarthageWomen,738.793,739.376,1,merci
+test,What_I_can_do_in_Tunisia_Rabii_Ben_Brahim_TEDxDjerba,589.477,589.743,1,oui
+test,What_I_can_do_in_Tunisia_Rabii_Ben_Brahim_TEDxDjerba,931.352,931.729,1,merci
+test,La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen,86.578,86.848,1,باهي
+test,La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen,223.355,223.972,1,باهي
+test,La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen,223.972,225.153,1,آ
+test,La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen,263.018,264.111,1,علاه
+test,La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen,418.575,419.385,1,باهي
+test,La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen,741.21,741.985,1,باهي
+test,La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen,882.901,883.55,2,merci beaucoup
+test,Be_the_woman_you_always_wanted_to_be_Sarah_Arbi_TEDxJendoubaVille,163.566,164.036,1,علاه
+test,Be_the_woman_you_always_wanted_to_be_Sarah_Arbi_TEDxJendoubaVille,636.653,637.481,1,voilà
+test,Be_the_woman_you_always_wanted_to_be_Sarah_Arbi_TEDxJendoubaVille,637.481,637.876,1,merci
+test,Pink_Banana_Good_News_from_Tunisia_Raya_Ben_Guiza_at_TEDxCarthageWomen,597.765,598.946,3,هكا ولا لا
+test,TEDx_Ooreedo_Nizar,19.45,20.059,1,bon
+test,TEDx_Ooreedo_Nizar,70.785,71.629,1,فهمتني
+test,TEDx_Ooreedo_Nizar,92.179,92.934,1,وقتها
+test,TEDx_Ooreedo_Nizar,236.171,237.115,1,donc
+test,TEDx_Ooreedo_Nizar,633.564,634.225,1,merci
+test,TEDx_Ooreedo_Nizar,634.225,634.827,1,merci
+test,TEDx_Ooreedo_Nizar,642.5,642.937,1,merci
+test,The_invisible_war_of_leadership_Achref_Aouadi_TEDxDjerba,233.836,234.939,1,علاش
