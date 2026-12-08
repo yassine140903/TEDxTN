@@ -1,0 +1,127 @@
+13 translation run(s) to score
+/usr/local/lib/python3.13/dist-packages/torchmetrics/utilities/imports.py:23: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+HTTP Request: GET https://huggingface.co/api/models/Unbabel/wmt22-comet-da/revision/main "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/Unbabel/wmt22-comet-da/tree/2760a223ac957f30acfb18c8aa649b01cf1d75f2?recursive=true&expand=false "HTTP/1.1 200 OK"
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]HTTP Request: HEAD https://huggingface.co/Unbabel/wmt22-comet-da/resolve/2760a223ac957f30acfb18c8aa649b01cf1d75f2/.gitattributes "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/.gitattributes?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2F.gitattributes=&etag=%22c7d9f3332a950355d5a77d85000f05e6f45435ea%22 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/.gitattributes?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2F.gitattributes=&etag=%22c7d9f3332a950355d5a77d85000f05e6f45435ea%22 "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/Unbabel/wmt22-comet-da/resolve/2760a223ac957f30acfb18c8aa649b01cf1d75f2/hparams.yaml "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/Unbabel/wmt22-comet-da/resolve/2760a223ac957f30acfb18c8aa649b01cf1d75f2/README.md "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/Unbabel/wmt22-comet-da/resolve/2760a223ac957f30acfb18c8aa649b01cf1d75f2/LICENSE "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/Unbabel/wmt22-comet-da/xet-read-token/2760a223ac957f30acfb18c8aa649b01cf1d75f2 "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/hparams.yaml?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2Fhparams.yaml=&etag=%2229f8f0f8a58c195796a438b728a66765a967a4b9%22 "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/README.md?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2FREADME.md=&etag=%225dde8688b980afa18879f2794265bf102c6ef615%22 "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/LICENSE?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2FLICENSE=&etag=%226630c3b224567e45191c26f2d42e0bc09f15a577%22 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/hparams.yaml?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2Fhparams.yaml=&etag=%2229f8f0f8a58c195796a438b728a66765a967a4b9%22 "HTTP/1.1 200 OK"
+Fetching 5 files:  40%|████      | 2/5 [00:00<00:00, 16.14it/s]HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/README.md?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2FREADME.md=&etag=%225dde8688b980afa18879f2794265bf102c6ef615%22 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/LICENSE?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2FLICENSE=&etag=%226630c3b224567e45191c26f2d42e0bc09f15a577%22 "HTTP/1.1 200 OK"
+Fetching 5 files: 100%|██████████| 5/5 [00:16<00:00,  3.79s/it]Fetching 5 files: 100%|██████████| 5/5 [00:16<00:00,  3.34s/it]
+Lightning automatically upgraded your loaded checkpoint from v1.8.3.post1 to v2.6.6. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../hf_setup/hub/models--Unbabel--wmt22-comet-da/snapshots/2760a223ac957f30acfb18c8aa649b01cf1d75f2/checkpoints/model.ckpt`
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large/revision/main "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large/revision/main "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer_config.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer_config.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/sentencepiece.bpe.model "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/sentencepiece.bpe.model "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer.json "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/added_tokens.json "HTTP/1.1 404 Not Found"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/special_tokens_map.json "HTTP/1.1 404 Not Found"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/chat_template.jinja "HTTP/1.1 404 Not Found"
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large/revision/main "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large/revision/main "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/config.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/config.json "HTTP/1.1 200 OK"
+Encoder model frozen.
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/core/saving.py:216: Found keys that are not in the model state dict but in the checkpoint: ['encoder.model.embeddings.position_ids']
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Traceback (most recent call last):
+  File "/kaggle/tmp/TEDxTN/scripts/comet_score.py", line 156, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/tmp/TEDxTN/scripts/comet_score.py", line 136, in main
+    out = model.predict(data[["src", "mt", "ref"]].to_dict("records"), batch_size=args.batch_size,
+                        gpus=args.gpus, progress_bar=False)
+  File "/usr/local/lib/python3.13/dist-packages/comet/models/base.py", line 655, in predict
+    predictions = trainer.predict(
+        self, dataloaders=dataloader, return_predictions=return_predictions
+    )
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/trainer.py", line 941, in predict
+    return call._call_and_handle_interrupt(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<6 lines>...
+        weights_only,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/trainer.py", line 990, in _predict_impl
+    results = self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/trainer.py", line 1079, in _run
+    results = self._run_stage()
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/trainer.py", line 1118, in _run_stage
+    return self.predict_loop.run()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/loops/utilities.py", line 179, in _decorator
+    return loop_run(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/loops/prediction_loop.py", line 125, in run
+    self._predict_step(batch, batch_idx, dataloader_idx, dataloader_iter)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/loops/prediction_loop.py", line 255, in _predict_step
+    predictions = call._call_strategy_hook(trainer, "predict_step", *step_args)
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/trainer/call.py", line 329, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/pytorch_lightning/strategies/strategy.py", line 438, in predict_step
+    return self.lightning_module.predict_step(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/comet/models/base.py", line 450, in predict_step
+    model_outputs = Prediction(scores=self(**batch).score)
+                                      ~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/comet/models/regression/regression_metric.py", line 277, in forward
+    src_sentemb = self.get_sentence_embedding(src_input_ids, src_attention_mask)
+  File "/usr/local/lib/python3.13/dist-packages/comet/models/base.py", line 289, in get_sentence_embedding
+    return self.compute_sentence_embedding(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        input_ids,
+        ^^^^^^^^^^
+        attention_mask,
+        ^^^^^^^^^^^^^^^
+        token_type_ids=token_type_ids,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/comet/models/base.py", line 327, in compute_sentence_embedding
+    encoder_out = self.encoder(
+        input_ids, attention_mask, token_type_ids=token_type_ids
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/comet/encoders/xlmr.py", line 95, in forward
+    last_hidden_states, _, all_layers = self.model(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
