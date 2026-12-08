@@ -54,9 +54,10 @@ RECIPE = {
     "warmup_steps": 200,
     "weight_decay": 0.01,
     "label_smoothing": 0.1,
-    "train_batch_size": 16,         # per device; effective batch = 16 x 2 = 32 (one GPU per run)
-    "gradient_accumulation_steps": 2,
-    "eval_batch_size": 32,
+    "train_batch_size": 8,          # per device; effective batch = 8 x 4 = 32 (one GPU per run); 16 x 2 risks
+    "gradient_accumulation_steps": 4,   # T4 out-of-memory on the 256k-word output layer
+    "eval_batch_size": 8,           # 32 ran out of T4 memory at the first eval (Kaggle run 1, 8 Dec): the eval loss
+                                    # builds batch x length x 256k logits next to ~10 GB of weights + AdamW states
     "eval_steps": 250,              # eval on the FULL dev split, greedy
     "save_steps": 250,
     "save_total_limit": 2,          # newest + best are never deleted; weights only (save_only_model), ~2.5 GB each

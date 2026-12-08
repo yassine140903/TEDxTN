@@ -121,3 +121,35 @@ def test_main_writes_comet_files_scores_the_gold_source_and_skips_done_runs(tmp_
     assert len(FakeComet.calls) == 1
     run_main(monkeypatch, [str(tmp_path / "root"), "--overwrite"])
     assert len(FakeComet.calls) == 2
+
+
+def tiny_xlmr_encoder():
+    """COMET's XLMREncoder around a tiny random XLM-R built like COMET builds it (no pooler), without any download."""
+    torch = pytest.importorskip("torch")
+    transformers = pytest.importorskip("transformers")
+    xlmr = pytest.importorskip("comet.encoders.xlmr")
+    torch.manual_seed(0)
+    cfg = transformers.XLMRobertaConfig(vocab_size=50, hidden_size=16, num_hidden_layers=2, num_attention_heads=2,
+                                        intermediate_size=32, max_position_embeddings=40)
+    enc = xlmr.XLMREncoder.__new__(xlmr.XLMREncoder)
+    torch.nn.Module.__init__(enc)
+    enc.model = transformers.XLMRobertaModel(cfg, add_pooling_layer=False).eval()
+    ids = torch.tensor([[0, 5, 6, 7, 2], [0, 8, 2, 1, 1]])
+    mask = (ids != 1).long()
+    return xlmr, enc, ids, mask, transformers
+
+
+def test_patched_xlmr_encoder_returns_what_comet_expects(monkeypatch):
+    xlmr, enc, ids, mask, transformers = tiny_xlmr_encoder()
+    original = xlmr.XLMREncoder.forward
+    monkeypatch.setattr(xlmr.XLMREncoder, "forward", original)   # restored after the test
+    if int(transformers.__version__.split(".")[0]) >= 5:   # the failure seen on Kaggle (transformers 5.26)
+        with pytest.raises(ValueError, match="not enough values to unpack"):
+            original(enc, ids, mask)
+    cs.patch_xlmr_encoder()
+    out = enc(ids, mask)
+    ref = enc.model(input_ids=ids, attention_mask=mask, output_hidden_states=True)
+    assert set(out) == {"sentemb", "wordemb", "all_layers", "attention_mask"}
+    assert out["wordemb"].equal(ref.last_hidden_state) and out["sentemb"].equal(ref.last_hidden_state[:, 0, :])
+    assert len(out["all_layers"]) == 3 and all(a.equal(b) for a, b in zip(out["all_layers"], ref.hidden_states))
+    assert out["attention_mask"] is mask

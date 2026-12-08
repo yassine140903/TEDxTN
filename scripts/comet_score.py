@@ -94,9 +94,31 @@ def comet_version() -> str:
     return importlib.metadata.version("unbabel-comet")
 
 
+ENCODER_PATCH = ("comet.encoders.xlmr.XLMREncoder.forward reads the model output by name (return_dict=True) instead "
+                 "of unpacking a 3-tuple: transformers 5 drops the None pooler from the tuple (COMET builds XLM-R with "
+                 "add_pooling_layer=False), so the original unpacking fails; same tensors, same scores")
+
+
+def patch_xlmr_encoder() -> None:
+    """Make unbabel-comet 2.2.x's XLM-R encoder work with transformers 5 (Kaggle's image; see ENCODER_PATCH).
+
+    The replacement returns exactly what the original returns under transformers 4: the CLS vector, the last hidden
+    states, the tuple of all layers' hidden states and the attention mask."""
+    from comet.encoders import xlmr
+
+    def forward(self, input_ids, attention_mask, **kwargs):
+        out = self.model(input_ids=input_ids, attention_mask=attention_mask, output_hidden_states=True,
+                         return_dict=True)
+        return {"sentemb": out.last_hidden_state[:, 0, :], "wordemb": out.last_hidden_state,
+                "all_layers": out.hidden_states, "attention_mask": attention_mask}
+
+    xlmr.XLMREncoder.forward = forward
+
+
 def load_comet(name: str):
     from comet import download_model, load_from_checkpoint
 
+    patch_xlmr_encoder()
     path = download_model(name)
     return load_from_checkpoint(path), model_commit(str(path))
 
@@ -142,7 +164,7 @@ def main() -> None:
         info = runs.base_config(
             vars(args), run_dir=d.name, model=args.model, model_commit=commit, unbabel_comet_version=version,
             split=split, n_segments=len(data), system_score=float(out.system_score),
-            source=SOURCE_DEFINITION, n_empty_hyp=int((data["mt"].str.strip() == "").sum()),
+            source=SOURCE_DEFINITION, encoder_patch=ENCODER_PATCH, n_empty_hyp=int((data["mt"].str.strip() == "").sum()),
             note="XLM-R has limited Tunisian Arabic coverage: weak source-side signal; complement to BLEU/chrF")
         info = runs.finish_config(info, t0)
         for f in runs.COMET_FILES:   # never leave a half-old pair behind

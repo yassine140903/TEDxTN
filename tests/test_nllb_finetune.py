@@ -85,6 +85,6 @@ def test_output_dir_refuses_earlier_results_unless_overwrite(tmp_path):
 def test_recipe_is_the_agreed_one():
     r = nf.RECIPE
     assert (r["learning_rate"], r["warmup_steps"], r["weight_decay"], r["label_smoothing"]) == (5e-5, 200, 0.01, 0.1)
-    assert (r["train_batch_size"], r["gradient_accumulation_steps"], r["eval_batch_size"]) == (16, 2, 32)
+    assert (r["train_batch_size"], r["gradient_accumulation_steps"], r["eval_batch_size"]) == (8, 4, 8)
     assert (r["max_steps"], r["eval_steps"], r["save_steps"], r["expected_train_pairs"]) == (2500, 250, 250, 15688)
     assert nf.BEST_METRIC["translate"] == ("bleu_ours", True)
