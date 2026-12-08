@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from transformers import Trainer, TrainerCallback, TrainingArguments  # noqa: E402
+from transformers.trainer_pt_utils import LengthGroupedSampler  # noqa: E402
 from transformers.trainer_utils import get_last_checkpoint  # noqa: E402
 
 from src import ctc, runs, whisper  # noqa: E402
@@ -44,9 +45,11 @@ RECIPE = {
     "learning_rate": 5e-5,          # linear decay to 0 over max_steps
     "warmup_steps": 500,
     "weight_decay": 0.0,
-    "per_device_train_batch_size": 8,
-    "gradient_accumulation_steps": 2,   # effective batch = 8 x 2 GPUs x 2 = 32
-    "per_device_eval_batch_size": 16,
+    "per_device_train_batch_size": 4,   # 8 ran out of T4 memory at step 17 (Kaggle run 1, 8 Dec): batches of long
+    "gradient_accumulation_steps": 4,   # clips build batch x heads x T x T position biases. Effective 4 x 2 GPUs x 4 = 32
+    "per_device_eval_batch_size": 8,
+    "group_by_length": True,        # batches of similar duration: less padding (run 1 took ~6.5 s/step, ~9 h for 5000
+                                    # steps) and the longest batch comes first, so a memory problem shows at step 1
     "max_steps": 5000,              # ~10 epochs at 491 steps/epoch
     "gradient_checkpointing": True,
     "eval_steps": 500,              # eval on the FULL dev split, greedy CTC decoding
@@ -107,7 +110,24 @@ class CTCTrainer(Trainer):
 
     The frames behind a clip's end are computed from padding and could emit stray characters; they are turned into
     blanks before the Trainer's argmax (`preprocess_logits_for_metrics`).
+
+    With `train_lengths` (one number per train item, e.g. durations), training batches are grouped by length
+    (`LengthGroupedSampler`). The built-in `train_sampling_strategy="group_by_length"` cannot be used: with our dataset
+    it would load every clip just to measure it. The sampler's generator is seeded, so every DDP process draws the same
+    order and accelerate's sharding gives each process its own batches.
     """
+
+    def __init__(self, *args, train_lengths=None, length_seed: int = 0, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.train_lengths = None if train_lengths is None else [float(x) for x in train_lengths]
+        self.length_seed = length_seed
+
+    def _get_train_sampler(self, train_dataset=None):
+        if self.train_lengths is None:
+            return super()._get_train_sampler(train_dataset)
+        return LengthGroupedSampler(self.args.train_batch_size * self.args.gradient_accumulation_steps,
+                                    lengths=self.train_lengths,
+                                    generator=torch.Generator().manual_seed(self.length_seed))
 
     def prediction_step(self, model, inputs, prediction_loss_only, ignore_keys=None):
         loss, logits, labels = super().prediction_step(model, inputs, prediction_loss_only, ignore_keys)
@@ -198,6 +218,8 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--gradient-accumulation-steps", type=int, default=r["gradient_accumulation_steps"])
     ap.add_argument("--per-device-eval-batch-size", type=int, default=r["per_device_eval_batch_size"])
     ap.add_argument("--gradient-checkpointing", action=argparse.BooleanOptionalAction, default=r["gradient_checkpointing"])
+    ap.add_argument("--group-by-length", action=argparse.BooleanOptionalAction, default=r["group_by_length"],
+                    help="batches of similar duration (seeded LengthGroupedSampler)")
     ap.add_argument("--fp16", choices=("auto", "on", "off"), default="auto", help="auto = on if CUDA is available")
     ap.add_argument("--eval-steps", type=int, default=r["eval_steps"])
     ap.add_argument("--save-steps", type=int, default=r["save_steps"])
@@ -306,7 +328,9 @@ def main() -> None:
     trainer = CTCTrainer(model=model, args=training_args, train_dataset=train, eval_dataset=dev_eval,
                          data_collator=ctc.CTCCollator(processor), processing_class=processor,
                          compute_metrics=evaluator, callbacks=[timer] + ([time_limit] if time_limit else []),
-                         preprocess_logits_for_metrics=argmax_logits)
+                         preprocess_logits_for_metrics=argmax_logits,
+                         train_lengths=train.df["duration"].tolist() if args.group_by_length else None,
+                         length_seed=args.seed)
     evaluator.trainer = trainer
 
     # ---- vocab.json + config.json (main process only) ----

@@ -12,6 +12,7 @@ torch = pytest.importorskip("torch")
 transformers = pytest.importorskip("transformers")
 
 from src import ctc  # noqa: E402
+from transformers.trainer_pt_utils import LengthGroupedSampler  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("w2vbert_finetune", REPO / "scripts" / "w2vbert_finetune.py")
@@ -25,6 +26,7 @@ def test_recipe_is_the_agreed_one():
     r = ft.RECIPE
     assert (r["learning_rate"], r["warmup_steps"], r["weight_decay"], r["max_steps"]) == (5e-5, 500, 0.0, 5000)
     assert r["per_device_train_batch_size"] * 2 * r["gradient_accumulation_steps"] == 32     # on 2 GPUs
+    assert (r["per_device_train_batch_size"], r["per_device_eval_batch_size"], r["group_by_length"]) == (4, 8, True)
     assert (r["eval_steps"], r["save_steps"], r["save_total_limit"], r["min_char_count"]) == (500, 500, 2, 5)
     assert (r["layerdrop"], r["mask_time_prob"], r["attention_dropout"], r["hidden_dropout"],
             r["feat_proj_dropout"], r["ctc_loss_reduction"]) == (0.0, 0.05, 0.0, 0.0, 0.0, "mean")
@@ -194,3 +196,42 @@ def test_trainer_treats_the_ctc_loss_as_a_plain_mean(tmp_path):
     assert transformers.Trainer(model=model, args=args).model_accepts_loss_kwargs is False
     del model.accepts_loss_kwargs
     assert transformers.Trainer(model=model, args=args).model_accepts_loss_kwargs is True
+
+
+# --------------------------------------------------------------------------- #
+# Length-grouped training batches (added after Kaggle run 1 ran out of memory on a batch of long clips)
+# --------------------------------------------------------------------------- #
+
+def _train_order(tmp_path, lengths, seed, per_device=2, accum=2):
+    vocab, _ = ctc.build_vocab(["ab ba"], min_count=1)
+    dev = TinyDev([1.0] * len(lengths))
+    args = transformers.TrainingArguments(output_dir=str(tmp_path / f"o{seed}"), per_device_train_batch_size=per_device,
+                                          gradient_accumulation_steps=accum, use_cpu=True, report_to="none",
+                                          remove_unused_columns=False)
+    trainer = ft.CTCTrainer(model=_tiny_model(len(vocab)), args=args, train_dataset=dev,
+                            train_lengths=lengths, length_seed=seed)
+    sampler = trainer._get_train_sampler()
+    assert isinstance(sampler, LengthGroupedSampler)
+    return list(sampler), list(sampler)   # two epochs
+
+
+def test_train_batches_are_grouped_by_length_longest_first_and_seeded(tmp_path):
+    rng = np.random.default_rng(0)
+    lengths = rng.uniform(1, 30, size=200).round(2).tolist()
+    epoch1, epoch2 = _train_order(tmp_path, lengths, seed=42)
+    assert sorted(epoch1) == list(range(200)) and sorted(epoch2) == list(range(200))   # every item once per epoch
+    assert lengths[epoch1[0]] == max(lengths)                                           # memory peak at step 1
+    assert epoch1 != epoch2                                                             # reshuffled each epoch
+    same1, same2 = _train_order(tmp_path, lengths, seed=42)                             # what the other GPU draws
+    assert (same1, same2) == (epoch1, epoch2)
+    # padding: within the sampler's groups of 4 (per-device 2 x accumulation 2), durations are close
+    spread = np.mean([np.ptp([lengths[i] for i in epoch1[k:k + 4]]) for k in range(0, 200, 4)])
+    assert spread < 3.0
+
+
+def test_without_lengths_the_trainer_keeps_its_default_sampler(tmp_path):
+    vocab, _ = ctc.build_vocab(["ab ba"], min_count=1)
+    args = transformers.TrainingArguments(output_dir=str(tmp_path / "o"), use_cpu=True, report_to="none",
+                                          remove_unused_columns=False)
+    trainer = ft.CTCTrainer(model=_tiny_model(len(vocab)), args=args, train_dataset=TinyDev([1.0, 2.0]))
+    assert not isinstance(trainer._get_train_sampler(), LengthGroupedSampler)
