@@ -1,0 +1,150 @@
+13 translation run(s) to score
+/usr/local/lib/python3.13/dist-packages/torchmetrics/utilities/imports.py:23: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/Unbabel/wmt22-comet-da/revision/main "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/Unbabel/wmt22-comet-da/tree/2760a223ac957f30acfb18c8aa649b01cf1d75f2?recursive=true&expand=false "HTTP/1.1 200 OK"
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]HTTP Request: HEAD https://huggingface.co/Unbabel/wmt22-comet-da/resolve/2760a223ac957f30acfb18c8aa649b01cf1d75f2/.gitattributes "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/.gitattributes?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2F.gitattributes=&etag=%22c7d9f3332a950355d5a77d85000f05e6f45435ea%22 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/.gitattributes?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2F.gitattributes=&etag=%22c7d9f3332a950355d5a77d85000f05e6f45435ea%22 "HTTP/1.1 200 OK"
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  8.06it/s]HTTP Request: HEAD https://huggingface.co/Unbabel/wmt22-comet-da/resolve/2760a223ac957f30acfb18c8aa649b01cf1d75f2/README.md "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/Unbabel/wmt22-comet-da/resolve/2760a223ac957f30acfb18c8aa649b01cf1d75f2/LICENSE "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/Unbabel/wmt22-comet-da/resolve/2760a223ac957f30acfb18c8aa649b01cf1d75f2/hparams.yaml "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/LICENSE?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2FLICENSE=&etag=%226630c3b224567e45191c26f2d42e0bc09f15a577%22 "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/README.md?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2FREADME.md=&etag=%225dde8688b980afa18879f2794265bf102c6ef615%22 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/Unbabel/wmt22-comet-da/xet-read-token/2760a223ac957f30acfb18c8aa649b01cf1d75f2 "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/hparams.yaml?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2Fhparams.yaml=&etag=%2229f8f0f8a58c195796a438b728a66765a967a4b9%22 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/LICENSE?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2FLICENSE=&etag=%226630c3b224567e45191c26f2d42e0bc09f15a577%22 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/README.md?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2FREADME.md=&etag=%225dde8688b980afa18879f2794265bf102c6ef615%22 "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Unbabel/wmt22-comet-da/2760a223ac957f30acfb18c8aa649b01cf1d75f2/hparams.yaml?%2FUnbabel%2Fwmt22-comet-da%2Fresolve%2F2760a223ac957f30acfb18c8aa649b01cf1d75f2%2Fhparams.yaml=&etag=%2229f8f0f8a58c195796a438b728a66765a967a4b9%22 "HTTP/1.1 200 OK"
+Fetching 5 files: 100%|██████████| 5/5 [00:19<00:00,  4.10s/it]Fetching 5 files: 100%|██████████| 5/5 [00:19<00:00,  3.86s/it]
+Lightning automatically upgraded your loaded checkpoint from v1.8.3.post1 to v2.6.6. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../hf1/hub/models--Unbabel--wmt22-comet-da/snapshots/2760a223ac957f30acfb18c8aa649b01cf1d75f2/checkpoints/model.ckpt`
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large/revision/main "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large/revision/main "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer_config.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer_config.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/sentencepiece.bpe.model "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/sentencepiece.bpe.model "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer.json "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/added_tokens.json "HTTP/1.1 404 Not Found"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/special_tokens_map.json "HTTP/1.1 404 Not Found"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/chat_template.jinja "HTTP/1.1 404 Not Found"
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/xlm-roberta-large/revision/main "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://huggingface.co/api/models/FacebookAI/xlm-roberta-large/revision/main "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/config.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/config.json "HTTP/1.1 200 OK"
+Encoder model frozen.
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/core/saving.py:216: Found keys that are not in the model state dict but in the checkpoint: ['encoder.model.embeddings.position_ids']
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[ft_st_ft_translate_dev] COMET 0.6547 (n=730, 17.7 s)
+  -> /kaggle/working/results/comet_existing/results/m2_whisper/ft_st_ft_translate_dev
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[ft_st_ft_translate_test] COMET 0.6541 (n=841, 17.7 s)
+  -> /kaggle/working/results/comet_existing/results/m2_whisper/ft_st_ft_translate_test
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[zeroshot_whisper-small_translate_dev] COMET 0.5102 (n=730, 32.1 s)
+  -> /kaggle/working/results/comet_existing/results/m2_whisper/zeroshot_whisper-small_translate_dev
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[zeroshot_whisper-small_translate_test] COMET 0.5329 (n=841, 38.8 s)
+  -> /kaggle/working/results/comet_existing/results/m2_whisper/zeroshot_whisper-small_translate_test
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[mt_nllb-200-3.3B_asr-whisper-ft_dev] COMET 0.5940 (n=730, 21.4 s)
+  -> /kaggle/working/results/comet_existing/results/m3_cascades/mt_nllb-200-3.3B_asr-whisper-ft_dev
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[mt_nllb-200-3.3B_asr-whisper-ft_test] COMET 0.6067 (n=841, 22.0 s)
+  -> /kaggle/working/results/comet_existing/results/m3_cascades/mt_nllb-200-3.3B_asr-whisper-ft_test
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[mt_nllb-200-3.3B_oracle_test] COMET 0.6900 (n=841, 22.6 s)
+  -> /kaggle/working/results/comet_existing/results/m3_cascades/mt_nllb-200-3.3B_oracle_test
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[mt_nllb-200-distilled-600M_asr-whisper-ft_dev] COMET 0.5670 (n=730, 22.4 s)
+  -> /kaggle/working/results/comet_existing/results/m3_cascades/mt_nllb-200-distilled-600M_asr-whisper-ft_dev
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[mt_nllb-200-distilled-600M_asr-whisper-ft_test] COMET 0.5765 (n=841, 27.2 s)
+  -> /kaggle/working/results/comet_existing/results/m3_cascades/mt_nllb-200-distilled-600M_asr-whisper-ft_test
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[mt_nllb-200-distilled-600M_oracle_test] COMET 0.6536 (n=841, 27.0 s)
+  -> /kaggle/working/results/comet_existing/results/m3_cascades/mt_nllb-200-distilled-600M_oracle_test
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[mt_Qwen2.5-7B-Instruct_oracle_dev] COMET 0.6411 (n=730, 18.8 s)
+  -> /kaggle/working/results/comet_existing/results/m3_mt_pilot/mt_Qwen2.5-7B-Instruct_oracle_dev
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[mt_nllb-200-3.3B_oracle_dev] COMET 0.6646 (n=730, 21.3 s)
+  -> /kaggle/working/results/comet_existing/results/m3_mt_pilot/mt_nllb-200-3.3B_oracle_dev
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [1]
+/usr/local/lib/python3.13/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+[mt_nllb-200-distilled-600M_oracle_dev] COMET 0.6317 (n=730, 24.8 s)
+  -> /kaggle/working/results/comet_existing/results/m3_mt_pilot/mt_nllb-200-distilled-600M_oracle_dev
