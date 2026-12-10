@@ -1,0 +1,51 @@
+[{"stream_name":"stderr","time":7.90223511,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.902304774,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.902311342,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.902314936,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.499657852,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.499697128,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.499702546,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.499707839,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.726555277,"data":"fine-tuned NLLB: /kaggle/input/notebooks/yassine2003/notebook021eeb5883/runs/nllb600m_ft/best ['config.json', 'generation_config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json', 'training_args.bin']\n"}
+,{"stream_name":"stdout","time":11.726595951,"data":"GPU 0: Tesla T4 (UUID: GPU-061b1db2-0eaf-5cd2-bf27-1fe2aabdfbb9)\n"}
+,{"stream_name":"stdout","time":11.726601546,"data":"GPU 1: Tesla T4 (UUID: GPU-82b6a3ff-bf11-e661-fa89-f4bae97d2dde)\n"}
+,{"stream_name":"stdout","time":13.094938469,"data":"clone: ok\n"}
+,{"stream_name":"stdout","time":44.613052363,"data":"install: ok\n"}
+,{"stream_name":"stdout","time":46.636307367,"data":"official_csvs: ok\n"}
+,{"stream_name":"stdout","time":46.636341256,"data":"  [train] {'split': 'train', 'transcription_rows': 15703, 'translation_rows': 15701, 'matched': 15701, 'transcription_only': 2, 'translation_only': 0, 'empty_transcription': 1, 'empty_translation': 9}\n"}
+,{"stream_name":"stdout","time":46.636347845,"data":"  [train] talks=97  asr_segments=15702  st_segments=15692  asr_hours=22.67\n"}
+,{"stream_name":"stdout","time":46.636352136,"data":"  [dev] {'split': 'dev', 'transcription_rows': 731, 'translation_rows': 731, 'matched': 731, 'transcription_only': 0, 'translation_only': 0, 'empty_transcription': 0, 'empty_translation': 1}\n"}
+,{"stream_name":"stdout","time":46.636358195,"data":"  [dev] talks=5  asr_segments=731  st_segments=730  asr_hours=1.13\n"}
+,{"stream_name":"stdout","time":46.636366921,"data":"  [test] {'split': 'test', 'transcription_rows': 842, 'translation_rows': 842, 'matched': 842, 'transcription_only': 0, 'translation_only': 0, 'empty_transcription': 0, 'empty_translation': 1}\n"}
+,{"stream_name":"stdout","time":46.636370205,"data":"  [test] talks=6  asr_segments=842  st_segments=841  asr_hours=1.24\n"}
+,{"stream_name":"stdout","time":829.186723515,"data":"mt_nllb600m-ft_asr-whisper-ft_dev: ok\n"}
+,{"stream_name":"stdout","time":829.186813365,"data":"  [mt_nllb600m-ft_asr-whisper-ft_dev] BLEU ours 22.03  paper 21.08  chrF ours 47.39  (n=730, empty hyp=0)\n"}
+,{"stream_name":"stdout","time":829.186820393,"data":"check, Whisper -\u003e NLLB dev BLEU: 22.03 (session 2: 22.03)\n"}
+,{"stream_name":"stdout","time":861.908888794,"data":"mt_nllb600m-ft_asr-w2vbert-ft_dev: ok\n"}
+,{"stream_name":"stdout","time":861.908929825,"data":"  [mt_nllb600m-ft_asr-w2vbert-ft_dev] BLEU ours 26.03  paper 25.01  chrF ours 51.55  (n=730, empty hyp=0)\n"}
+,{"stream_name":"stdout","time":895.242817934,"data":"mt_nllb600m-ft_asr-w2vbert-ft_test: ok\n"}
+,{"stream_name":"stdout","time":895.242882792,"data":"  [mt_nllb600m-ft_asr-w2vbert-ft_test] BLEU ours 29.33  paper 28.00  chrF ours 53.48  (n=841, empty hyp=3)\n"}
+,{"stream_name":"stdout","time":896.370370423,"data":"comet_install_1: ok\n"}
+,{"stream_name":"stdout","time":911.606912269,"data":"comet_install_2: ok\n"}
+,{"stream_name":"stdout","time":989.755762194,"data":"comet: ok\n"}
+,{"stream_name":"stdout","time":989.755797164,"data":"  [mt_nllb600m-ft_asr-w2vbert-ft_dev] COMET 0.7084 (n=730, 19.3 s)\n"}
+,{"stream_name":"stdout","time":989.755804701,"data":"  [mt_nllb600m-ft_asr-w2vbert-ft_test] COMET 0.7064 (n=841, 19.6 s)\n"}
+,{"stream_name":"stdout","time":990.087595953,"data":"split                        system  BLEU ours  BLEU paper  chrF ours  COMET\n"}
+,{"stream_name":"stdout","time":990.087654484,"data":"  dev  w2v-BERT FT -\u003e NLLB FT (new)    26.0326     25.0121    51.5468 0.7084\n"}
+,{"stream_name":"stdout","time":990.087680582,"data":"  dev         Whisper FT -\u003e NLLB FT    22.0340     21.0762    47.3859 0.6582\n"}
+,{"stream_name":"stdout","time":990.08768692,"data":"  dev gold text -\u003e NLLB FT (oracle)    31.1895     30.0320    56.3470 0.7519\n"}
+,{"stream_name":"stdout","time":990.087692477,"data":"  dev      end-to-end Whisper ST FT    18.3013     17.4170    43.9014 0.6547\n"}
+,{"stream_name":"stdout","time":990.087697337,"data":" test  w2v-BERT FT -\u003e NLLB FT (new)    29.3333     27.9984    53.4802 0.7064\n"}
+,{"stream_name":"stdout","time":990.087702705,"data":" test         Whisper FT -\u003e NLLB FT    23.7086     22.6726    48.6591 0.6583\n"}
+,{"stream_name":"stdout","time":990.087708285,"data":" test gold text -\u003e NLLB FT (oracle)    33.4430     31.9367    57.9902 0.7620\n"}
+,{"stream_name":"stdout","time":990.087714279,"data":" test      end-to-end Whisper ST FT    19.9698     18.9007    45.3350 0.6541\n"}
+,{"stream_name":"stdout","time":990.087720067,"data":"ALL OK\n"}
+,{"stream_name":"stderr","time":992.608136607,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":992.608174849,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":992.7395214,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":992.739545728,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":993.515673021,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":993.592385794,"data":"[NbConvertApp] Writing 15420 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":996.165621458,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":996.685544037,"data":"[NbConvertApp] Writing 306184 bytes to __results__.html\n"}
+]

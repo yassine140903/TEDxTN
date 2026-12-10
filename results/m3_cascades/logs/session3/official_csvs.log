@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+downloaded README.txt
+downloaded TEDxTN_URLS.txt
+downloaded train.csv
+downloaded train.en.csv
+downloaded dev.csv
+downloaded dev.en.csv
+downloaded test.csv
+downloaded test.en.csv
+
+[train] {'split': 'train', 'transcription_rows': 15703, 'translation_rows': 15701, 'matched': 15701, 'transcription_only': 2, 'translation_only': 0, 'empty_transcription': 1, 'empty_translation': 9}
+[train] talks=97  asr_segments=15702  st_segments=15692  asr_hours=22.67
+
+[dev] {'split': 'dev', 'transcription_rows': 731, 'translation_rows': 731, 'matched': 731, 'transcription_only': 0, 'translation_only': 0, 'empty_transcription': 0, 'empty_translation': 1}
+[dev] talks=5  asr_segments=731  st_segments=730  asr_hours=1.13
+
+[test] {'split': 'test', 'transcription_rows': 842, 'translation_rows': 842, 'matched': 842, 'transcription_only': 0, 'translation_only': 0, 'empty_transcription': 0, 'empty_translation': 1}
+[test] talks=6  asr_segments=842  st_segments=841  asr_hours=1.24
+
+talks in CSVs: 108, in URL list: 108
+verification: OK

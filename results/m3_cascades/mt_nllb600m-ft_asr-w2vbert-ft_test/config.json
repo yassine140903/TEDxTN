@@ -1,0 +1,59 @@
+{
+  "args": {
+    "family": "nllb",
+    "model": "/kaggle/input/notebooks/yassine2003/notebook021eeb5883/runs/nllb600m_ft/best",
+    "split": "test",
+    "source": "results/m4_w2vbert/ft_w2vbert_transcribe_test/predictions.csv",
+    "src_lang": "aeb_Arab",
+    "tgt_lang": "eng_Latn",
+    "batch_size": 16,
+    "max_new_tokens": 200,
+    "fp16": "on",
+    "limit": null,
+    "results_dir": "/kaggle/working/results/m3_cascades",
+    "run_name": "mt_nllb600m-ft_asr-w2vbert-ft_test",
+    "overwrite": true
+  },
+  "run_name": "mt_nllb600m-ft_asr-w2vbert-ft_test",
+  "family": "nllb",
+  "model": "/kaggle/input/notebooks/yassine2003/notebook021eeb5883/runs/nllb600m_ft/best",
+  "model_commit": null,
+  "task": "translate",
+  "split": "test",
+  "source": "results/m4_w2vbert/ft_w2vbert_transcribe_test/predictions.csv",
+  "decoding": {
+    "src_lang": "aeb_Arab",
+    "tgt_lang": "eng_Latn",
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 200,
+    "input_max_tokens": 256
+  },
+  "fp16": true,
+  "limit": null,
+  "n_segments": 841,
+  "n_empty_source": 2,
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "gpu_memory_gb": 14.6,
+  "cuda": "13.0",
+  "git": {
+    "commit": "696f34f71ed2986afb9a0088811a7ac7cab60f08",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "versions": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "jiwer": "4.0.0",
+    "sacrebleu": "2.6.0",
+    "pandas": "2.2.3",
+    "huggingface_hub": "2.4.0"
+  },
+  "started_utc": "2026-12-10T08:39:38Z",
+  "finished_utc": "2026-12-10T08:39:38Z",
+  "wall_time_s": 29.7
+}
