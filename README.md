@@ -139,23 +139,28 @@ Tests: `pip install pytest`, then `python -m pytest tests`. The tests of the tra
 
 ## Model weights
 
-The fine-tuned weights are too large for this repository, and **they are not publicly available at the moment**. They are in
-the outputs of our Kaggle notebooks: ask the authors for access, or retrain them with the steps below. Put each folder where
-training would write it (`runs/` is not in git):
+The fine-tuned weights are too large for this repository. They are in the outputs of our Kaggle notebooks (links below,
+**Output** tab). If a page does not open, ask the authors for access, or retrain with the steps below. To try the system
+without downloading anything, use the [Kaggle demo](https://www.kaggle.com/code/yassine2003/tedxtn-demo). Otherwise, put each folder where training would write it (`runs/` is
+not in git):
 
-| Model | Folder | Training notebook in `colab/` |
-|---|---|---|
-| w2v-BERT 2.0 + CTC (best ASR) | `runs/w2vbert_ft/best` | `kaggle_w2vbert.ipynb` |
-| NLLB-600M (translator of the best system) | `runs/nllb600m_ft/best` | `kaggle_nllb_ft_comet.ipynb` |
-| Whisper-small, ASR | `runs/asr_ft/best` | `kaggle_train_both.ipynb` |
-| Whisper-small, end-to-end translation | `runs/st_ft/best` | `kaggle_train_both.ipynb` |
+| Model | Folder | Training notebook in `colab/` | Weights |
+|---|---|---|---|
+| w2v-BERT 2.0 + CTC (best ASR) | `runs/w2vbert_ft/best` | `kaggle_w2vbert.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/notebook933f4ec074) |
+| NLLB-600M (translator of the best system) | `runs/nllb600m_ft/best` | `kaggle_nllb_ft_comet.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/notebook021eeb5883) |
+| Whisper-small, ASR | `runs/asr_ft/best` | `kaggle_train_both.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/run-6h) |
+| Whisper-small, end-to-end translation | `runs/st_ft/best` | `kaggle_train_both.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/run-6h) |
 
 The first two are enough for our best system. The pretrained models they start from are public and download automatically from
 Hugging Face. The corpus audio is never included (see [Data and license](#data-and-license)).
 
 ## Demo: transcribe and translate one audio file
 
-With the first two weights in place, torch and `requirements-train.txt` installed:
+**On Kaggle, nothing to install:** [tedxtn-demo](https://www.kaggle.com/code/yassine2003/tedxtn-demo) (code: `colab/kaggle_demo.ipynb`) already shows the result on three random
+test clips. To try your own clip, copy the notebook, add an audio file under **Input**, and choose **Save Version → Save & Run
+All** (no GPU needed, about 15 minutes).
+
+**On your own machine,** with the first two weights in place, torch and `requirements-train.txt` installed:
 
 ```
 python scripts/demo.py my_clip.wav                      # Tunisian transcription, then English translation
@@ -163,8 +168,8 @@ python scripts/demo.py my_clip.wav --no-translation     # transcription only: ne
 ```
 
 The clip must last 30 s at most. A 16 kHz mono 16-bit WAV works directly; other formats need `ffmpeg`. A GPU is optional. If
-something is missing, the program says what. The code path was tested with tiny random models; **the demo has not yet been run
-with the real weights**.
+something is missing, the program says what. It was run with the real weights on Kaggle (CPU): on the three clips, its
+transcriptions and translations are identical to the saved evaluation outputs.
 
 ## Reproducing the experiments (GPU)
 
