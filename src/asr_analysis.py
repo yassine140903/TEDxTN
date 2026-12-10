@@ -253,3 +253,56 @@ def length_buckets(per_utt: pd.DataFrame, durations: pd.Series,
                                                ref_words=("ref_words_norm", "sum"))
     g["wer_norm"] = 100 * g["errors"] / g["ref_words"]
     return g.reset_index().assign(bucket=lambda x: x["bucket"].astype(str))
+
+
+# --------------------------------------------------------------------------- #
+# Comparing two systems, and character-level (CTC) artefacts
+# --------------------------------------------------------------------------- #
+
+def _mixes_scripts(token: str) -> bool:
+    return {script_of(ch) for ch in token} >= {"arabic", "latin"}
+
+
+def mixed_script_words(texts: Iterable[str]) -> list[str]:
+    """Words holding both Arabic and Latin letters (e.g. "تلابسe"), after the scoring normalization. Such a word is not
+    a word of either language: a character-level CTC model can switch alphabet inside a word."""
+    return [w for t in texts for w in normalize(t).split() if _mixes_scripts(w)]
+
+
+def wer_difference_ci(per_utt_a: pd.DataFrame, per_utt_b: pd.DataFrame, n_boot: int = 5000, seed: int = 42,
+                      by_talk: bool = False) -> dict:
+    """Paired bootstrap of WER(a) - WER(b), normalized WER, from two per_utterance.csv tables of the same split.
+
+    Resamples segments, or whole talks with `by_talk` (segments of one talk share a speaker and a recording, so
+    resampling segments understates the uncertainty; with 5-6 talks the by-talk interval is itself rough).
+    Returns the observed difference and the 95% percentile interval, in WER points.
+    """
+    if list(per_utt_a["id"]) != list(per_utt_b["id"]):
+        raise ValueError("the two tables do not hold the same segments in the same order")
+    if not (per_utt_a["ref_words_norm"] == per_utt_b["ref_words_norm"]).all():
+        raise ValueError("the two tables do not have the same references")
+    counts = pd.DataFrame({"a": per_utt_a["word_errors_norm"], "b": per_utt_b["word_errors_norm"],
+                           "n": per_utt_a["ref_words_norm"]}).astype(float)
+    if by_talk:
+        counts = counts.groupby(per_utt_a["audio_filename"]).sum()
+    c = counts.to_numpy()
+    draws = c[np.random.default_rng(seed).integers(0, len(c), (n_boot, len(c)))].sum(axis=1)
+    diffs = 100 * (draws[:, 0] - draws[:, 1]) / draws[:, 2]
+    total = c.sum(axis=0)
+    low, high = np.percentile(diffs, [2.5, 97.5])
+    return {"difference": 100 * (total[0] - total[1]) / total[2], "ci_low": float(low), "ci_high": float(high),
+            "n_units": len(c)}
+
+
+def wer_by_latin_share(per_utt: pd.DataFrame, edges: tuple[float, ...] = (0.0, 0.25, 0.5, 1.0)) -> pd.DataFrame:
+    """Normalized WER by share of Latin-script words in the reference: 0%, then (0, 25%], (25, 50%], (50, 100%]."""
+    def share(ref: str) -> float:
+        words = ref.split()
+        return sum(script_of(w) == "latin" for w in words) / len(words) if words else 0.0
+
+    labels = ["0 %"] + [f"{100 * a:.0f}-{100 * b:.0f} %" for a, b in zip(edges, edges[1:])]
+    groups = pd.cut(per_utt["ref_norm"].map(share), [-1.0, *edges], labels=labels)
+    g = per_utt.groupby(groups, observed=True).agg(n_segments=("id", "size"), errors=("word_errors_norm", "sum"),
+                                                   ref_words=("ref_words_norm", "sum"))
+    g["wer_norm"] = 100 * g["errors"] / g["ref_words"]
+    return g.rename_axis("latin_share").reset_index()

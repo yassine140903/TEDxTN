@@ -1,10 +1,11 @@
 """Tests for src.asr_analysis. All sentences are hand-written (no corpus text)."""
 
 import pandas as pd
+import pytest
 
 from src.asr_analysis import (
     classify_substitution, consonant_skeleton, loop_flags, max_consecutive_repeat, segmentation_events,
-    substitution_pairs,
+    substitution_pairs, mixed_script_words, wer_by_latin_share, wer_difference_ci,
 )
 
 
@@ -51,3 +52,30 @@ def test_segmentation_events_counts_merge_and_split():
     split = segmentation_events(_preds([("parceque oui", "parce que oui")]))
     assert (merge["merges"], merge["splits"]) == (1, 0)
     assert (split["merges"], split["splits"]) == (0, 1)
+
+
+def test_mixed_script_words():
+    assert mixed_script_words(["قالوا chاf مرحبا", "bonjour يا l'ami", "fفu 12"]) == ["chاf", "fفu"]
+
+
+def _utt(errors, words=10, talks=None):
+    n = len(errors)
+    return pd.DataFrame({"id": [str(i) for i in range(n)], "audio_filename": talks or ["t"] * n,
+                         "word_errors_norm": errors, "ref_words_norm": [words] * n})
+
+
+def test_wer_difference_ci():
+    r = wer_difference_ci(_utt([4, 5, 6, 5]), _utt([2, 3, 4, 3]))   # always 2 errors of 10 words apart
+    assert r["difference"] == pytest.approx(20) and r["ci_low"] == pytest.approx(20) and r["n_units"] == 4
+    same = wer_difference_ci(_utt([1, 5, 0, 3]), _utt([3, 0, 5, 1]))
+    assert same["ci_low"] < 0 < same["ci_high"]
+    assert wer_difference_ci(_utt([1, 2], talks=["x", "x"]), _utt([1, 1]), by_talk=True)["n_units"] == 1
+    with pytest.raises(ValueError):
+        wer_difference_ci(_utt([1, 2]), _utt([1]))
+
+
+def test_wer_by_latin_share():
+    t = _utt([1, 2, 3, 4]).assign(ref_norm=["يا ناس", "يا ناس يا bonjour", "يا bonjour", "bonjour"])
+    r = wer_by_latin_share(t)
+    assert list(r["latin_share"]) == ["0 %", "0-25 %", "25-50 %", "50-100 %"]
+    assert list(r["wer_norm"]) == [10, 20, 30, 40]
