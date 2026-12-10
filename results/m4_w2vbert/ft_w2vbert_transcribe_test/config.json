@@ -1,0 +1,89 @@
+{
+  "args": {
+    "model": "/kaggle/working/runs/w2vbert_ft/best",
+    "split": [
+      "dev,test"
+    ],
+    "batch_size": 16,
+    "sort_by_length": true,
+    "fp16": "auto",
+    "num_workers": 2,
+    "limit": null,
+    "seed": 42,
+    "results_dir": "/kaggle/working/results/m4_w2vbert",
+    "run_name": "ft_w2vbert_transcribe",
+    "overwrite": false
+  },
+  "run_name": "ft_w2vbert_transcribe_test",
+  "model": "/kaggle/working/runs/w2vbert_ft/best",
+  "model_commit": null,
+  "model_is_local_path": true,
+  "task": "transcribe",
+  "split": "test",
+  "decoding": {
+    "method": "greedy CTC (argmax, collapse repeats, drop blanks and [UNK])"
+  },
+  "model_config": {
+    "n_parameters": 605757325,
+    "vocab_size": 77,
+    "pad_token_id": 0,
+    "add_adapter": true,
+    "adapter_stride": 2,
+    "num_adapter_layers": 1,
+    "ctc_loss_reduction": "mean",
+    "ctc_zero_infinity": true,
+    "layerdrop": 0.0,
+    "mask_time_prob": 0.05,
+    "mask_time_length": 10,
+    "mask_time_min_masks": 2,
+    "apply_spec_augment": true,
+    "attention_dropout": 0.0,
+    "hidden_dropout": 0.0,
+    "feat_proj_dropout": 0.0,
+    "final_dropout": 0.1,
+    "conformer_conv_dropout": 0.1,
+    "activation_dropout": 0.0,
+    "num_hidden_layers": 24,
+    "hidden_size": 1024
+  },
+  "fp16": true,
+  "seed": 42,
+  "limit": null,
+  "n_segments": 842,
+  "segments": {
+    "split": "test",
+    "task": "transcribe",
+    "n_official": 842,
+    "n_with_audio": 842,
+    "n_official_without_audio": 0,
+    "official_without_audio_by_talk": {},
+    "n_rebuilt_audio": 0,
+    "n_text_mismatch_with_mirror": 0,
+    "n_over_30s": 0,
+    "audio_hours": 1.244
+  },
+  "model_load_s": 2.3,
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "gpu_memory_gb": 14.6,
+  "cuda": "13.0",
+  "git": {
+    "commit": "56cee839beade8d2da83ba84df04a43c53917298",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "versions": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "jiwer": "4.0.0",
+    "sacrebleu": "2.6.0",
+    "pandas": "2.2.3",
+    "huggingface_hub": "2.4.0"
+  },
+  "started_utc": "2026-12-10T01:35:02Z",
+  "finished_utc": "2026-12-10T01:35:02Z",
+  "wall_time_s": 34.4
+}

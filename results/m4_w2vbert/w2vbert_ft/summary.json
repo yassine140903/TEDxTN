@@ -1,0 +1,20 @@
+{
+  "global_step": 5000,
+  "best_model_checkpoint": "/kaggle/working/runs/w2vbert_ft/checkpoint-5000",
+  "best_metric": {
+    "name": "wer_norm",
+    "value": 24.45550715619166
+  },
+  "timing": {
+    "n_timed_steps": 4987,
+    "sec_per_step": 3.535,
+    "steps_per_epoch": 491,
+    "hours_per_epoch": 0.48,
+    "hours_for_max_steps": 4.91,
+    "note": "excludes evaluation and checkpoint-saving time",
+    "peak_gpu_memory_gb": 13.81
+  },
+  "stopped_by_time_limit_at_step": null,
+  "finished_utc": "2026-12-10T01:27:00Z",
+  "wall_time_s": 18168.1
+}

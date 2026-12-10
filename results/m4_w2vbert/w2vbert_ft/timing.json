@@ -1,0 +1,9 @@
+{
+  "n_timed_steps": 4987,
+  "sec_per_step": 3.535,
+  "steps_per_epoch": 491,
+  "hours_per_epoch": 0.48,
+  "hours_for_max_steps": 4.91,
+  "note": "excludes evaluation and checkpoint-saving time",
+  "peak_gpu_memory_gb": 13.81
+}
