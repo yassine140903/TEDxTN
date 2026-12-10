@@ -1,0 +1,59 @@
+{
+  "args": {
+    "family": "nllb",
+    "model": "facebook/nllb-200-distilled-600M",
+    "split": "test",
+    "source": "oracle",
+    "src_lang": "aeb_Arab",
+    "tgt_lang": "eng_Latn",
+    "batch_size": 16,
+    "max_new_tokens": 200,
+    "fp16": "auto",
+    "limit": null,
+    "results_dir": "/kaggle/working/results/m3_cascades",
+    "run_name": "mt_nllb-200-distilled-600M_oracle_test",
+    "overwrite": false
+  },
+  "run_name": "mt_nllb-200-distilled-600M_oracle_test",
+  "family": "nllb",
+  "model": "facebook/nllb-200-distilled-600M",
+  "model_commit": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "task": "translate",
+  "split": "test",
+  "source": "oracle",
+  "decoding": {
+    "src_lang": "aeb_Arab",
+    "tgt_lang": "eng_Latn",
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 200,
+    "input_max_tokens": 256
+  },
+  "fp16": true,
+  "limit": null,
+  "n_segments": 841,
+  "n_empty_source": 0,
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "gpu_memory_gb": 14.6,
+  "cuda": "13.0",
+  "git": {
+    "commit": "b3961e448bf6674603fc7b58c76682c24a89a611",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "versions": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "jiwer": "4.0.0",
+    "sacrebleu": "2.6.0",
+    "pandas": "2.2.3",
+    "huggingface_hub": "2.4.0"
+  },
+  "started_utc": "2026-12-08T15:47:34Z",
+  "finished_utc": "2026-12-08T15:47:34Z",
+  "wall_time_s": 84.7
+}

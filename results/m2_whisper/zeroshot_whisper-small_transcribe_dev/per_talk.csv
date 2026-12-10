@@ -1,0 +1,6 @@
+audio_filename,n_segments,word_errors_raw,ref_words_raw,char_errors_raw,ref_chars_raw,word_errors_norm,ref_words_norm,char_errors_norm,ref_chars_norm,wer_raw,cer_raw,wer_norm,cer_norm
+Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB,139,2608,2191,8881,9544,2573,2191,8671,9544,119.03240529438612,93.05322715842414,117.43496120492925,90.85289186923721
+Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana,140,2558,2476,7769,10550,2531,2476,7669,10550,103.31179321486267,73.63981042654028,102.22132471728594,72.69194312796209
+Obstacles_what_obstacles_Dhouha_Boukadi_at_TEDxCarthageWomen,108,2032,1839,6557,7769,1980,1839,6421,7769,110.49483414899402,84.3995366198996,107.66721044045677,82.64898957394774
+The_harmony_in_chaos_Belkis_Anane_TEDxDjerba,159,2567,2324,8117,9599,2554,2324,7966,9599,110.45611015490533,84.56089175955829,109.89672977624785,82.98781123033649
+We_live_until_we_die_and_we_dont_live_while_I_am_dead_inside_Mohamed_Ali_Ben_Hadji_TEDxUniversityofCarthage,185,2869,2419,9041,9891,2847,2419,8893,9891,118.60272840016536,91.40632898594681,117.6932616783795,89.91001920938227

@@ -1,0 +1,9 @@
+split,system,BLEU ours,BLEU paper,chrF ours,COMET
+dev,w2v-BERT FT -> NLLB FT (new),26.0326,25.0121,51.5468,0.7084
+dev,Whisper FT -> NLLB FT,22.034,21.0762,47.3859,0.6582
+dev,gold text -> NLLB FT (oracle),31.1895,30.032,56.347,0.7519
+dev,end-to-end Whisper ST FT,18.3013,17.417,43.9014,0.6547
+test,w2v-BERT FT -> NLLB FT (new),29.3333,27.9984,53.4802,0.7064
+test,Whisper FT -> NLLB FT,23.7086,22.6726,48.6591,0.6583
+test,gold text -> NLLB FT (oracle),33.443,31.9367,57.9902,0.762
+test,end-to-end Whisper ST FT,19.9698,18.9007,45.335,0.6541

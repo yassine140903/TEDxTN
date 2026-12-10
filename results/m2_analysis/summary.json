@@ -1,0 +1,1153 @@
+{
+  "train_vocabulary_size": 30080,
+  "runs": {
+    "zeroshot_whisper-small_transcribe_dev": {
+      "wer_norm": 110.9876433460752,
+      "cer_norm": 83.66946128017233,
+      "word_errors": 12485,
+      "error_types": {
+        "substitutions": 7018,
+        "deletions": 2860,
+        "insertions": 2607
+      },
+      "normalization_sensitivity": [
+        {
+          "normalization": "default",
+          "wer": 110.99,
+          "cer": 83.67,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.0
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura",
+          "wer": 110.97,
+          "cer": 83.44,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.02
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura+hamza+elongation",
+          "wer": 110.85,
+          "cer": 83.05,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.14
+        },
+        {
+          "normalization": "+hesitations_removed",
+          "wer": 111.77,
+          "cer": 83.78,
+          "ref_words": 10890,
+          "wer_drop_vs_default": -0.78
+        },
+        {
+          "normalization": "all_of_the_above",
+          "wer": 111.63,
+          "cer": 83.15,
+          "ref_words": 10890,
+          "wer_drop_vs_default": -0.64
+        },
+        {
+          "normalization": "consonant_skeleton (upper bound)",
+          "wer": 105.76,
+          "cer": 84.2,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 5.23
+        }
+      ],
+      "substitution_classes": {
+        "other": 4591,
+        "script_switch": 1905,
+        "spelling_variant": 309,
+        "near_miss": 202,
+        "orthographic": 11
+      },
+      "substitution_class_pct": {
+        "other": 65.4,
+        "script_switch": 27.1,
+        "spelling_variant": 4.4,
+        "near_miss": 2.9,
+        "orthographic": 0.2
+      },
+      "segmentation": {
+        "merges": 11,
+        "splits": 17,
+        "word_errors_explained": 56
+      },
+      "loops": {
+        "n_loop": 62,
+        "n_runaway": 37,
+        "n_flagged": 62,
+        "word_errors_in_flagged": 4005,
+        "pct_of_all_word_errors": 32.1
+      },
+      "oov": {
+        "arabic_seen": {
+          "n": 7795,
+          "wrong": 6512,
+          "wrong_rate": 83.54
+        },
+        "arabic_unseen": {
+          "n": 708,
+          "wrong": 642,
+          "wrong_rate": 90.68
+        },
+        "latin_seen": {
+          "n": 2354,
+          "wrong": 2340,
+          "wrong_rate": 99.41
+        },
+        "latin_unseen": {
+          "n": 392,
+          "wrong": 384,
+          "wrong_rate": 97.96
+        }
+      },
+      "script_breakdown": {
+        "arabic": {
+          "n": 8503,
+          "correct": 1349,
+          "substituted": 5134,
+          "deleted": 2020,
+          "inserted": 2601,
+          "sub_del_rate": 84.13501117252734,
+          "ins_rate": 30.589203810419853
+        },
+        "latin": {
+          "n": 2746,
+          "correct": 22,
+          "substituted": 1884,
+          "deleted": 840,
+          "inserted": 3,
+          "sub_del_rate": 99.19883466860888,
+          "ins_rate": 0.10924981791697014
+        },
+        "other": {
+          "n": 0,
+          "correct": 0,
+          "substituted": 0,
+          "deleted": 0,
+          "inserted": 3,
+          "sub_del_rate": null,
+          "ins_rate": null
+        }
+      },
+      "speaker_overlap_wer": {
+        "seen_speaker_talks": 117.43,
+        "unseen_speaker_talks": 109.43,
+        "n_seen_talks": 1
+      },
+      "per_talk_wer_norm": {
+        "Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB": 117.43,
+        "Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana": 102.22,
+        "Obstacles_what_obstacles_Dhouha_Boukadi_at_TEDxCarthageWomen": 107.67,
+        "The_harmony_in_chaos_Belkis_Anane_TEDxDjerba": 109.9,
+        "We_live_until_we_die_and_we_dont_live_while_I_am_dead_inside_Mohamed_Ali_Ben_Hadji_TEDxUniversityofCarthage": 117.69
+      }
+    },
+    "zeroshot_whisper-small_transcribe_test": {
+      "wer_norm": 119.35265782134708,
+      "cer_norm": 93.68185740058044,
+      "word_errors": 14123,
+      "error_types": {
+        "substitutions": 7561,
+        "deletions": 3007,
+        "insertions": 3555
+      },
+      "normalization_sensitivity": [
+        {
+          "normalization": "default",
+          "wer": 119.35,
+          "cer": 93.68,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.0
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura",
+          "wer": 119.32,
+          "cer": 93.42,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.03
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura+hamza+elongation",
+          "wer": 119.22,
+          "cer": 91.84,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.14
+        },
+        {
+          "normalization": "+hesitations_removed",
+          "wer": 120.12,
+          "cer": 93.4,
+          "ref_words": 11573,
+          "wer_drop_vs_default": -0.77
+        },
+        {
+          "normalization": "all_of_the_above",
+          "wer": 119.99,
+          "cer": 91.98,
+          "ref_words": 11573,
+          "wer_drop_vs_default": -0.63
+        },
+        {
+          "normalization": "consonant_skeleton (upper bound)",
+          "wer": 114.26,
+          "cer": 95.1,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 5.1
+        }
+      ],
+      "substitution_classes": {
+        "other": 4277,
+        "script_switch": 2744,
+        "spelling_variant": 327,
+        "near_miss": 200,
+        "orthographic": 13
+      },
+      "substitution_class_pct": {
+        "other": 56.6,
+        "script_switch": 36.3,
+        "spelling_variant": 4.3,
+        "near_miss": 2.6,
+        "orthographic": 0.2
+      },
+      "segmentation": {
+        "merges": 10,
+        "splits": 13,
+        "word_errors_explained": 46
+      },
+      "loops": {
+        "n_loop": 76,
+        "n_runaway": 51,
+        "n_flagged": 79,
+        "word_errors_in_flagged": 5056,
+        "pct_of_all_word_errors": 35.8
+      },
+      "oov": {
+        "arabic_seen": {
+          "n": 7239,
+          "wrong": 6041,
+          "wrong_rate": 83.45
+        },
+        "arabic_unseen": {
+          "n": 648,
+          "wrong": 586,
+          "wrong_rate": 90.43
+        },
+        "latin_seen": {
+          "n": 3463,
+          "wrong": 3460,
+          "wrong_rate": 99.91
+        },
+        "latin_unseen": {
+          "n": 483,
+          "wrong": 481,
+          "wrong_rate": 99.59
+        }
+      },
+      "script_breakdown": {
+        "arabic": {
+          "n": 7887,
+          "correct": 1260,
+          "substituted": 4797,
+          "deleted": 1830,
+          "inserted": 3555,
+          "sub_del_rate": 84.02434385697984,
+          "ins_rate": 45.07417268923545
+        },
+        "latin": {
+          "n": 3946,
+          "correct": 5,
+          "substituted": 2764,
+          "deleted": 1177,
+          "inserted": 0,
+          "sub_del_rate": 99.87328940699443,
+          "ins_rate": 0.0
+        },
+        "other": {
+          "n": 0,
+          "correct": 0,
+          "substituted": 0,
+          "deleted": 0,
+          "inserted": 0,
+          "sub_del_rate": null,
+          "ins_rate": null
+        }
+      },
+      "speaker_overlap_wer": {
+        "seen_speaker_talks": 105.01,
+        "unseen_speaker_talks": 124.34,
+        "n_seen_talks": 2
+      },
+      "per_talk_wer_norm": {
+        "Be_the_woman_you_always_wanted_to_be_Sarah_Arbi_TEDxJendoubaVille": 92.19,
+        "La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen": 159.45,
+        "Pink_Banana_Good_News_from_Tunisia_Raya_Ben_Guiza_at_TEDxCarthageWomen": 138.71,
+        "TEDx_Ooreedo_Nizar": 120.93,
+        "The_invisible_war_of_leadership_Achref_Aouadi_TEDxDjerba": 107.38,
+        "What_I_can_do_in_Tunisia_Rabii_Ben_Brahim_TEDxDjerba": 94.46
+      }
+    },
+    "ft_asr_ft_transcribe_dev": {
+      "wer_norm": 37.2744243932794,
+      "cer_norm": 17.202711549426645,
+      "word_errors": 4193,
+      "error_types": {
+        "substitutions": 3166,
+        "deletions": 461,
+        "insertions": 566
+      },
+      "normalization_sensitivity": [
+        {
+          "normalization": "default",
+          "wer": 37.27,
+          "cer": 17.2,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.0
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura",
+          "wer": 37.27,
+          "cer": 17.15,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.01
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura+hamza+elongation",
+          "wer": 37.19,
+          "cer": 17.1,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.09
+        },
+        {
+          "normalization": "+hesitations_removed",
+          "wer": 38.15,
+          "cer": 17.31,
+          "ref_words": 10890,
+          "wer_drop_vs_default": -0.88
+        },
+        {
+          "normalization": "all_of_the_above",
+          "wer": 38.06,
+          "cer": 17.21,
+          "ref_words": 10890,
+          "wer_drop_vs_default": -0.79
+        },
+        {
+          "normalization": "consonant_skeleton (upper bound)",
+          "wer": 31.94,
+          "cer": 16.14,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 5.33
+        }
+      ],
+      "substitution_classes": {
+        "other": 1821,
+        "spelling_variant": 498,
+        "near_miss": 460,
+        "script_switch": 377,
+        "orthographic": 10
+      },
+      "substitution_class_pct": {
+        "other": 57.5,
+        "spelling_variant": 15.7,
+        "near_miss": 14.5,
+        "script_switch": 11.9,
+        "orthographic": 0.3
+      },
+      "segmentation": {
+        "merges": 18,
+        "splits": 13,
+        "word_errors_explained": 62
+      },
+      "loops": {
+        "n_loop": 7,
+        "n_runaway": 1,
+        "n_flagged": 7,
+        "word_errors_in_flagged": 260,
+        "pct_of_all_word_errors": 6.2
+      },
+      "oov": {
+        "arabic_seen": {
+          "n": 7795,
+          "wrong": 2364,
+          "wrong_rate": 30.33
+        },
+        "arabic_unseen": {
+          "n": 708,
+          "wrong": 498,
+          "wrong_rate": 70.34
+        },
+        "latin_seen": {
+          "n": 2354,
+          "wrong": 535,
+          "wrong_rate": 22.73
+        },
+        "latin_unseen": {
+          "n": 392,
+          "wrong": 230,
+          "wrong_rate": 58.67
+        }
+      },
+      "script_breakdown": {
+        "arabic": {
+          "n": 8503,
+          "correct": 5641,
+          "substituted": 2534,
+          "deleted": 328,
+          "inserted": 490,
+          "sub_del_rate": 33.658708691050215,
+          "ins_rate": 5.762671998118311
+        },
+        "latin": {
+          "n": 2746,
+          "correct": 1981,
+          "substituted": 632,
+          "deleted": 133,
+          "inserted": 76,
+          "sub_del_rate": 27.858703568827384,
+          "ins_rate": 2.767662053896577
+        },
+        "other": {
+          "n": 0,
+          "correct": 0,
+          "substituted": 0,
+          "deleted": 0,
+          "inserted": 0,
+          "sub_del_rate": null,
+          "ins_rate": null
+        }
+      },
+      "speaker_overlap_wer": {
+        "seen_speaker_talks": 43.82,
+        "unseen_speaker_talks": 35.69,
+        "n_seen_talks": 1
+      },
+      "per_talk_wer_norm": {
+        "Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB": 43.82,
+        "Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana": 42.85,
+        "Obstacles_what_obstacles_Dhouha_Boukadi_at_TEDxCarthageWomen": 25.56,
+        "The_harmony_in_chaos_Belkis_Anane_TEDxDjerba": 44.54,
+        "We_live_until_we_die_and_we_dont_live_while_I_am_dead_inside_Mohamed_Ali_Ben_Hadji_TEDxUniversityofCarthage": 27.57
+      }
+    },
+    "ft_asr_ft_transcribe_test": {
+      "wer_norm": 36.33060086199611,
+      "cer_norm": 18.499490156090673,
+      "word_errors": 4299,
+      "error_types": {
+        "substitutions": 3374,
+        "deletions": 480,
+        "insertions": 445
+      },
+      "normalization_sensitivity": [
+        {
+          "normalization": "default",
+          "wer": 36.33,
+          "cer": 18.5,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.0
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura",
+          "wer": 36.31,
+          "cer": 18.47,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.02
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura+hamza+elongation",
+          "wer": 36.3,
+          "cer": 18.45,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.03
+        },
+        {
+          "normalization": "+hesitations_removed",
+          "wer": 36.87,
+          "cer": 18.57,
+          "ref_words": 11573,
+          "wer_drop_vs_default": -0.54
+        },
+        {
+          "normalization": "all_of_the_above",
+          "wer": 36.84,
+          "cer": 18.52,
+          "ref_words": 11573,
+          "wer_drop_vs_default": -0.51
+        },
+        {
+          "normalization": "consonant_skeleton (upper bound)",
+          "wer": 31.64,
+          "cer": 18.13,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 4.69
+        }
+      ],
+      "substitution_classes": {
+        "other": 1962,
+        "script_switch": 546,
+        "spelling_variant": 459,
+        "near_miss": 403,
+        "orthographic": 4
+      },
+      "substitution_class_pct": {
+        "other": 58.2,
+        "script_switch": 16.2,
+        "spelling_variant": 13.6,
+        "near_miss": 11.9,
+        "orthographic": 0.1
+      },
+      "segmentation": {
+        "merges": 11,
+        "splits": 21,
+        "word_errors_explained": 64
+      },
+      "loops": {
+        "n_loop": 7,
+        "n_runaway": 0,
+        "n_flagged": 7,
+        "word_errors_in_flagged": 82,
+        "pct_of_all_word_errors": 1.9
+      },
+      "oov": {
+        "arabic_seen": {
+          "n": 7239,
+          "wrong": 2441,
+          "wrong_rate": 33.72
+        },
+        "arabic_unseen": {
+          "n": 648,
+          "wrong": 463,
+          "wrong_rate": 71.45
+        },
+        "latin_seen": {
+          "n": 3463,
+          "wrong": 672,
+          "wrong_rate": 19.41
+        },
+        "latin_unseen": {
+          "n": 483,
+          "wrong": 278,
+          "wrong_rate": 57.56
+        }
+      },
+      "script_breakdown": {
+        "arabic": {
+          "n": 7887,
+          "correct": 4983,
+          "substituted": 2549,
+          "deleted": 355,
+          "inserted": 293,
+          "sub_del_rate": 36.82008368200837,
+          "ins_rate": 3.714974007861037
+        },
+        "latin": {
+          "n": 3946,
+          "correct": 2996,
+          "substituted": 825,
+          "deleted": 125,
+          "inserted": 152,
+          "sub_del_rate": 24.0750126710593,
+          "ins_rate": 3.852002027369488
+        },
+        "other": {
+          "n": 0,
+          "correct": 0,
+          "substituted": 0,
+          "deleted": 0,
+          "inserted": 0,
+          "sub_del_rate": null,
+          "ins_rate": null
+        }
+      },
+      "speaker_overlap_wer": {
+        "seen_speaker_talks": 23.53,
+        "unseen_speaker_talks": 40.78,
+        "n_seen_talks": 2
+      },
+      "per_talk_wer_norm": {
+        "Be_the_woman_you_always_wanted_to_be_Sarah_Arbi_TEDxJendoubaVille": 25.62,
+        "La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen": 62.12,
+        "Pink_Banana_Good_News_from_Tunisia_Raya_Ben_Guiza_at_TEDxCarthageWomen": 20.01,
+        "TEDx_Ooreedo_Nizar": 20.93,
+        "The_invisible_war_of_leadership_Achref_Aouadi_TEDxDjerba": 47.06,
+        "What_I_can_do_in_Tunisia_Rabii_Ben_Brahim_TEDxDjerba": 33.96
+      }
+    },
+    "zeroshot_whisper-large-v3-turbo_transcribe_dev": {
+      "wer_norm": 113.76122321984177,
+      "cer_norm": 86.67243891622495,
+      "word_errors": 12797,
+      "error_types": {
+        "substitutions": 6666,
+        "deletions": 2946,
+        "insertions": 3185
+      },
+      "normalization_sensitivity": [
+        {
+          "normalization": "default",
+          "wer": 113.76,
+          "cer": 86.67,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.0
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura",
+          "wer": 113.76,
+          "cer": 86.4,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.0
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura+hamza+elongation",
+          "wer": 113.51,
+          "cer": 86.23,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.25
+        },
+        {
+          "normalization": "+hesitations_removed",
+          "wer": 114.74,
+          "cer": 86.86,
+          "ref_words": 10890,
+          "wer_drop_vs_default": -0.98
+        },
+        {
+          "normalization": "all_of_the_above",
+          "wer": 114.48,
+          "cer": 86.41,
+          "ref_words": 10890,
+          "wer_drop_vs_default": -0.72
+        },
+        {
+          "normalization": "consonant_skeleton (upper bound)",
+          "wer": 107.89,
+          "cer": 86.59,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 5.87
+        }
+      ],
+      "substitution_classes": {
+        "other": 4238,
+        "script_switch": 1873,
+        "spelling_variant": 330,
+        "near_miss": 205,
+        "orthographic": 20
+      },
+      "substitution_class_pct": {
+        "other": 63.6,
+        "script_switch": 28.1,
+        "spelling_variant": 5.0,
+        "near_miss": 3.1,
+        "orthographic": 0.3
+      },
+      "segmentation": {
+        "merges": 1,
+        "splits": 8,
+        "word_errors_explained": 18
+      },
+      "loops": {
+        "n_loop": 87,
+        "n_runaway": 46,
+        "n_flagged": 88,
+        "word_errors_in_flagged": 5127,
+        "pct_of_all_word_errors": 40.1
+      },
+      "oov": {
+        "arabic_seen": {
+          "n": 7795,
+          "wrong": 6273,
+          "wrong_rate": 80.47
+        },
+        "arabic_unseen": {
+          "n": 708,
+          "wrong": 618,
+          "wrong_rate": 87.29
+        },
+        "latin_seen": {
+          "n": 2354,
+          "wrong": 2345,
+          "wrong_rate": 99.62
+        },
+        "latin_unseen": {
+          "n": 392,
+          "wrong": 376,
+          "wrong_rate": 95.92
+        }
+      },
+      "script_breakdown": {
+        "arabic": {
+          "n": 8503,
+          "correct": 1612,
+          "substituted": 4813,
+          "deleted": 2078,
+          "inserted": 3181,
+          "sub_del_rate": 81.04198518170058,
+          "ins_rate": 37.41032576737622
+        },
+        "latin": {
+          "n": 2746,
+          "correct": 25,
+          "substituted": 1853,
+          "deleted": 868,
+          "inserted": 0,
+          "sub_del_rate": 99.08958485069192,
+          "ins_rate": 0.0
+        },
+        "other": {
+          "n": 0,
+          "correct": 0,
+          "substituted": 0,
+          "deleted": 0,
+          "inserted": 4,
+          "sub_del_rate": null,
+          "ins_rate": null
+        }
+      },
+      "speaker_overlap_wer": {
+        "seen_speaker_talks": 111.68,
+        "unseen_speaker_talks": 114.26,
+        "n_seen_talks": 1
+      },
+      "per_talk_wer_norm": {
+        "Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB": 111.68,
+        "Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana": 97.13,
+        "Obstacles_what_obstacles_Dhouha_Boukadi_at_TEDxCarthageWomen": 136.7,
+        "The_harmony_in_chaos_Belkis_Anane_TEDxDjerba": 117.13,
+        "We_live_until_we_die_and_we_dont_live_while_I_am_dead_inside_Mohamed_Ali_Ben_Hadji_TEDxUniversityofCarthage": 111.99
+      }
+    },
+    "zeroshot_whisper-large-v3-turbo_transcribe_test": {
+      "wer_norm": 123.26544409701681,
+      "cer_norm": 97.7351164797239,
+      "word_errors": 14586,
+      "error_types": {
+        "substitutions": 7558,
+        "deletions": 2632,
+        "insertions": 4396
+      },
+      "normalization_sensitivity": [
+        {
+          "normalization": "default",
+          "wer": 123.27,
+          "cer": 97.74,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.0
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura",
+          "wer": 123.26,
+          "cer": 97.47,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.01
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura+hamza+elongation",
+          "wer": 123.1,
+          "cer": 96.53,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.17
+        },
+        {
+          "normalization": "+hesitations_removed",
+          "wer": 124.15,
+          "cer": 97.51,
+          "ref_words": 11573,
+          "wer_drop_vs_default": -0.89
+        },
+        {
+          "normalization": "all_of_the_above",
+          "wer": 123.98,
+          "cer": 96.74,
+          "ref_words": 11573,
+          "wer_drop_vs_default": -0.71
+        },
+        {
+          "normalization": "consonant_skeleton (upper bound)",
+          "wer": 117.7,
+          "cer": 95.0,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 5.57
+        }
+      ],
+      "substitution_classes": {
+        "other": 4025,
+        "script_switch": 2943,
+        "spelling_variant": 389,
+        "near_miss": 186,
+        "orthographic": 15
+      },
+      "substitution_class_pct": {
+        "other": 53.3,
+        "script_switch": 38.9,
+        "spelling_variant": 5.1,
+        "near_miss": 2.5,
+        "orthographic": 0.2
+      },
+      "segmentation": {
+        "merges": 5,
+        "splits": 17,
+        "word_errors_explained": 44
+      },
+      "loops": {
+        "n_loop": 116,
+        "n_runaway": 60,
+        "n_flagged": 116,
+        "word_errors_in_flagged": 6869,
+        "pct_of_all_word_errors": 47.1
+      },
+      "oov": {
+        "arabic_seen": {
+          "n": 7239,
+          "wrong": 5713,
+          "wrong_rate": 78.92
+        },
+        "arabic_unseen": {
+          "n": 648,
+          "wrong": 544,
+          "wrong_rate": 83.95
+        },
+        "latin_seen": {
+          "n": 3463,
+          "wrong": 3452,
+          "wrong_rate": 99.68
+        },
+        "latin_unseen": {
+          "n": 483,
+          "wrong": 481,
+          "wrong_rate": 99.59
+        }
+      },
+      "script_breakdown": {
+        "arabic": {
+          "n": 7887,
+          "correct": 1630,
+          "substituted": 4636,
+          "deleted": 1621,
+          "inserted": 4365,
+          "sub_del_rate": 79.33307975148979,
+          "ins_rate": 55.34423735260555
+        },
+        "latin": {
+          "n": 3946,
+          "correct": 13,
+          "substituted": 2922,
+          "deleted": 1011,
+          "inserted": 1,
+          "sub_del_rate": 99.6705524581855,
+          "ins_rate": 0.025342118601115054
+        },
+        "other": {
+          "n": 0,
+          "correct": 0,
+          "substituted": 0,
+          "deleted": 0,
+          "inserted": 30,
+          "sub_del_rate": null,
+          "ins_rate": null
+        }
+      },
+      "speaker_overlap_wer": {
+        "seen_speaker_talks": 111.14,
+        "unseen_speaker_talks": 127.48,
+        "n_seen_talks": 2
+      },
+      "per_talk_wer_norm": {
+        "Be_the_woman_you_always_wanted_to_be_Sarah_Arbi_TEDxJendoubaVille": 84.56,
+        "La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen": 159.35,
+        "Pink_Banana_Good_News_from_Tunisia_Raya_Ben_Guiza_at_TEDxCarthageWomen": 145.63,
+        "TEDx_Ooreedo_Nizar": 144.13,
+        "The_invisible_war_of_leadership_Achref_Aouadi_TEDxDjerba": 114.02,
+        "What_I_can_do_in_Tunisia_Rabii_Ben_Brahim_TEDxDjerba": 93.52
+      }
+    },
+    "ft_w2vbert_transcribe_dev": {
+      "wer_norm": 24.473286514356833,
+      "cer_norm": 8.611914767807741,
+      "word_errors": 2753,
+      "error_types": {
+        "substitutions": 2214,
+        "deletions": 397,
+        "insertions": 142
+      },
+      "normalization_sensitivity": [
+        {
+          "normalization": "default",
+          "wer": 24.47,
+          "cer": 8.61,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.0
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura",
+          "wer": 24.46,
+          "cer": 8.6,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.02
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura+hamza+elongation",
+          "wer": 24.38,
+          "cer": 8.58,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 0.1
+        },
+        {
+          "normalization": "+hesitations_removed",
+          "wer": 24.96,
+          "cer": 8.65,
+          "ref_words": 10890,
+          "wer_drop_vs_default": -0.49
+        },
+        {
+          "normalization": "all_of_the_above",
+          "wer": 24.86,
+          "cer": 8.62,
+          "ref_words": 10890,
+          "wer_drop_vs_default": -0.38
+        },
+        {
+          "normalization": "consonant_skeleton (upper bound)",
+          "wer": 19.96,
+          "cer": 8.35,
+          "ref_words": 11249,
+          "wer_drop_vs_default": 4.52
+        }
+      ],
+      "substitution_classes": {
+        "other": 996,
+        "near_miss": 605,
+        "spelling_variant": 440,
+        "script_switch": 162,
+        "orthographic": 11
+      },
+      "substitution_class_pct": {
+        "other": 45.0,
+        "near_miss": 27.3,
+        "spelling_variant": 19.9,
+        "script_switch": 7.3,
+        "orthographic": 0.5
+      },
+      "segmentation": {
+        "merges": 43,
+        "splits": 25,
+        "word_errors_explained": 136
+      },
+      "loops": {
+        "n_loop": 3,
+        "n_runaway": 0,
+        "n_flagged": 3,
+        "word_errors_in_flagged": 33,
+        "pct_of_all_word_errors": 1.2
+      },
+      "oov": {
+        "arabic_seen": {
+          "n": 7795,
+          "wrong": 1528,
+          "wrong_rate": 19.6
+        },
+        "arabic_unseen": {
+          "n": 708,
+          "wrong": 330,
+          "wrong_rate": 46.61
+        },
+        "latin_seen": {
+          "n": 2354,
+          "wrong": 517,
+          "wrong_rate": 21.96
+        },
+        "latin_unseen": {
+          "n": 392,
+          "wrong": 236,
+          "wrong_rate": 60.2
+        }
+      },
+      "script_breakdown": {
+        "arabic": {
+          "n": 8503,
+          "correct": 6645,
+          "substituted": 1572,
+          "deleted": 286,
+          "inserted": 113,
+          "sub_del_rate": 21.85111137245678,
+          "ins_rate": 1.3289427260966717
+        },
+        "latin": {
+          "n": 2746,
+          "correct": 1993,
+          "substituted": 642,
+          "deleted": 111,
+          "inserted": 29,
+          "sub_del_rate": 27.421704297159504,
+          "ins_rate": 1.056081573197378
+        },
+        "other": {
+          "n": 0,
+          "correct": 0,
+          "substituted": 0,
+          "deleted": 0,
+          "inserted": 0,
+          "sub_del_rate": null,
+          "ins_rate": null
+        }
+      },
+      "speaker_overlap_wer": {
+        "seen_speaker_talks": 26.56,
+        "unseen_speaker_talks": 23.97,
+        "n_seen_talks": 1
+      },
+      "per_talk_wer_norm": {
+        "Gahaf_mode_travelling_a_journey_in_search_of_truth_Elyes_Alias_Gahaf_Tounsi_TEDxENIB": 26.56,
+        "Life_of_a_Rubiks_Cube_in_Tunisia_Mahmoud_Ibrahim_TEDxPiloteAriana": 27.63,
+        "Obstacles_what_obstacles_Dhouha_Boukadi_at_TEDxCarthageWomen": 17.4,
+        "The_harmony_in_chaos_Belkis_Anane_TEDxDjerba": 28.53,
+        "We_live_until_we_die_and_we_dont_live_while_I_am_dead_inside_Mohamed_Ali_Ben_Hadji_TEDxUniversityofCarthage": 20.84
+      }
+    },
+    "ft_w2vbert_transcribe_test": {
+      "wer_norm": 25.978196568917433,
+      "cer_norm": 10.583182994744686,
+      "word_errors": 3074,
+      "error_types": {
+        "substitutions": 2463,
+        "deletions": 411,
+        "insertions": 200
+      },
+      "normalization_sensitivity": [
+        {
+          "normalization": "default",
+          "wer": 25.98,
+          "cer": 10.58,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.0
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura",
+          "wer": 25.97,
+          "cer": 10.57,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.01
+        },
+        {
+          "normalization": "+ta_marbuta+alef_maqsura+hamza+elongation",
+          "wer": 25.94,
+          "cer": 10.57,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 0.03
+        },
+        {
+          "normalization": "+hesitations_removed",
+          "wer": 26.27,
+          "cer": 10.6,
+          "ref_words": 11573,
+          "wer_drop_vs_default": -0.29
+        },
+        {
+          "normalization": "all_of_the_above",
+          "wer": 26.23,
+          "cer": 10.58,
+          "ref_words": 11573,
+          "wer_drop_vs_default": -0.26
+        },
+        {
+          "normalization": "consonant_skeleton (upper bound)",
+          "wer": 21.49,
+          "cer": 10.32,
+          "ref_words": 11833,
+          "wer_drop_vs_default": 4.49
+        }
+      ],
+      "substitution_classes": {
+        "other": 1147,
+        "near_miss": 550,
+        "spelling_variant": 469,
+        "script_switch": 294,
+        "orthographic": 3
+      },
+      "substitution_class_pct": {
+        "other": 46.6,
+        "near_miss": 22.3,
+        "spelling_variant": 19.0,
+        "script_switch": 11.9,
+        "orthographic": 0.1
+      },
+      "segmentation": {
+        "merges": 25,
+        "splits": 25,
+        "word_errors_explained": 100
+      },
+      "loops": {
+        "n_loop": 1,
+        "n_runaway": 0,
+        "n_flagged": 1,
+        "word_errors_in_flagged": 12,
+        "pct_of_all_word_errors": 0.4
+      },
+      "oov": {
+        "arabic_seen": {
+          "n": 7239,
+          "wrong": 1559,
+          "wrong_rate": 21.54
+        },
+        "arabic_unseen": {
+          "n": 648,
+          "wrong": 344,
+          "wrong_rate": 53.09
+        },
+        "latin_seen": {
+          "n": 3463,
+          "wrong": 674,
+          "wrong_rate": 19.46
+        },
+        "latin_unseen": {
+          "n": 483,
+          "wrong": 297,
+          "wrong_rate": 61.49
+        }
+      },
+      "script_breakdown": {
+        "arabic": {
+          "n": 7887,
+          "correct": 5984,
+          "substituted": 1631,
+          "deleted": 272,
+          "inserted": 142,
+          "sub_del_rate": 24.128312412831242,
+          "ins_rate": 1.800431089134018
+        },
+        "latin": {
+          "n": 3946,
+          "correct": 2975,
+          "substituted": 832,
+          "deleted": 139,
+          "inserted": 57,
+          "sub_del_rate": 24.607197161682716,
+          "ins_rate": 1.444500760263558
+        },
+        "other": {
+          "n": 0,
+          "correct": 0,
+          "substituted": 0,
+          "deleted": 0,
+          "inserted": 1,
+          "sub_del_rate": null,
+          "ins_rate": null
+        }
+      },
+      "speaker_overlap_wer": {
+        "seen_speaker_talks": 16.48,
+        "unseen_speaker_talks": 29.28,
+        "n_seen_talks": 2
+      },
+      "per_talk_wer_norm": {
+        "Be_the_woman_you_always_wanted_to_be_Sarah_Arbi_TEDxJendoubaVille": 15.62,
+        "La_Reconversion_Vers_La_Passion_Teyssir_Ksouri_TEDxBebDiwen": 43.98,
+        "Pink_Banana_Good_News_from_Tunisia_Raya_Ben_Guiza_at_TEDxCarthageWomen": 20.29,
+        "TEDx_Ooreedo_Nizar": 17.55,
+        "The_invisible_war_of_leadership_Achref_Aouadi_TEDxDjerba": 32.38,
+        "What_I_can_do_in_Tunisia_Rabii_Ben_Brahim_TEDxDjerba": 20.73
+      }
+    }
+  }
+}

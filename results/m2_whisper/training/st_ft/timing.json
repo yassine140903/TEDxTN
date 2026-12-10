@@ -1,0 +1,8 @@
+{
+  "n_timed_steps": 2487,
+  "sec_per_step": 4.667,
+  "steps_per_epoch": 491,
+  "hours_per_epoch": 0.64,
+  "hours_for_max_steps": 3.24,
+  "note": "excludes evaluation and checkpoint-saving time"
+}

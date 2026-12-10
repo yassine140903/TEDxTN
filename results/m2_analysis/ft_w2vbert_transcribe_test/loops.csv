@@ -1,0 +1,2 @@
+audio_filename,start,end,ref,hyp,hyp_words,ref_words,max_repeat,repeated_ngram,loop,runaway
+What_I_can_do_in_Tunisia_Rabii_Ben_Brahim_TEDxDjerba,831.654,846.506,donc هذايا إنحبوا نخلقوا حاجة إجديدة pour e le le pays أول حاجة لبلادنا لولاد بلادنا ال م المناطق الل ل لي إنسموها نحنا م مناطق آ أ إمهمشة قال سسمه موش المهمشة,donc هذايا إنحبوا نخلقوا حاجة جديدة pour ال le pays أول حاجة لبلادنا لولاد بلادنا الم المناطق ل ل لي إنسموها نحنا م مناطق آ أ أ مهمشة قالس إسمه مش مهمشة,32,33,3,ا,True,False

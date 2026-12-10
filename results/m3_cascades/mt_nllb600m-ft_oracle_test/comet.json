@@ -1,0 +1,41 @@
+{
+  "args": {
+    "run_dirs": [
+      "/kaggle/working/results/m3_cascades"
+    ],
+    "model": "Unbabel/wmt22-comet-da",
+    "batch_size": 32,
+    "gpus": 1,
+    "overwrite": false
+  },
+  "run_dir": "mt_nllb600m-ft_oracle_test",
+  "model": "Unbabel/wmt22-comet-da",
+  "model_commit": "2760a223ac957f30acfb18c8aa649b01cf1d75f2",
+  "unbabel_comet_version": "2.2.7",
+  "split": "test",
+  "n_segments": 841,
+  "system_score": 0.7619891947713392,
+  "source": "official gold transcription: st_segments(split).transcription joined on (audio_filename, start, end); the same source for every system, whatever ASR text a cascade translated",
+  "encoder_patch": "comet.encoders.xlmr.XLMREncoder.forward reads the model output by name (return_dict=True) instead of unpacking a 3-tuple: transformers 5 drops the None pooler from the tuple (COMET builds XLM-R with add_pooling_layer=False), so the original unpacking fails; same tensors, same scores",
+  "n_empty_hyp": 0,
+  "note": "XLM-R has limited Tunisian Arabic coverage: weak source-side signal; complement to BLEU/chrF",
+  "git": {
+    "commit": "e333797312835a59e661c56cb15eeadb7020976f",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "versions": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "jiwer": "4.0.0",
+    "sacrebleu": "2.6.0",
+    "pandas": "2.2.3",
+    "huggingface_hub": "2.4.0"
+  },
+  "started_utc": "2026-12-09T08:31:11Z",
+  "finished_utc": "2026-12-09T08:31:11Z",
+  "wall_time_s": 22.0
+}

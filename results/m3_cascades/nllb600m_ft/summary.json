@@ -1,0 +1,18 @@
+{
+  "global_step": 2500,
+  "best_model_checkpoint": "/kaggle/working/runs/nllb600m_ft/checkpoint-2250",
+  "best_metric": {
+    "name": "bleu_ours",
+    "value": 31.195094871225276
+  },
+  "timing": {
+    "n_timed_steps": 2487,
+    "sec_per_step": 1.079,
+    "steps_per_epoch": 491,
+    "hours_per_epoch": 0.15,
+    "hours_for_max_steps": 0.75,
+    "note": "excludes evaluation and checkpoint-saving time"
+  },
+  "finished_utc": "2026-12-09T08:26:44Z",
+  "wall_time_s": 4050.9
+}

@@ -1,0 +1,76 @@
+{
+  "args": {
+    "model": "openai/whisper-small",
+    "split": [
+      "dev,test"
+    ],
+    "task": "translate",
+    "language": "ar",
+    "num_beams": 1,
+    "max_new_tokens": 225,
+    "batch_size": 16,
+    "fp16": "auto",
+    "num_workers": 2,
+    "limit": null,
+    "seed": 42,
+    "results_dir": "/kaggle/working/results",
+    "run_name": null,
+    "overwrite": false
+  },
+  "run_name": "zeroshot_whisper-small_translate_dev",
+  "model": "openai/whisper-small",
+  "model_commit": "973afd24965f72e36ca33b3055d56a652f456b4d",
+  "model_is_local_path": false,
+  "task": "translate",
+  "language": "ar",
+  "split": "dev",
+  "decoding": {
+    "language": "ar",
+    "task": "translate",
+    "num_beams": 1,
+    "max_new_tokens": 225,
+    "return_timestamps": false,
+    "do_sample": null,
+    "use_cache": true
+  },
+  "fp16": true,
+  "seed": 42,
+  "limit": null,
+  "n_segments": 730,
+  "segments": {
+    "split": "dev",
+    "task": "translate",
+    "n_official": 730,
+    "n_with_audio": 730,
+    "n_official_without_audio": 0,
+    "official_without_audio_by_talk": {},
+    "n_rebuilt_audio": 0,
+    "n_text_mismatch_with_mirror": 0,
+    "n_over_30s": 0,
+    "audio_hours": 1.132
+  },
+  "model_load_s": 2.2,
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "gpu_memory_gb": 14.6,
+  "cuda": "13.0",
+  "git": {
+    "commit": "a5e2cbd58270d21b14a979bcd822dd65bf0abefd",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "versions": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "jiwer": "4.0.0",
+    "sacrebleu": "2.6.0",
+    "pandas": "2.2.3",
+    "huggingface_hub": "2.4.0"
+  },
+  "started_utc": "2026-12-07T10:07:56Z",
+  "finished_utc": "2026-12-07T10:07:56Z",
+  "wall_time_s": 100.9
+}

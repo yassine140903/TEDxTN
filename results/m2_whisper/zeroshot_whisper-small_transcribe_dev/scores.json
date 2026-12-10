@@ -1,0 +1,102 @@
+{
+  "task": "transcribe",
+  "n_segments": 731,
+  "n_empty_hyp": 0,
+  "asr": {
+    "jiwer_version": "4.0.0",
+    "n_utterances": 731,
+    "n_missing_hyp": 0,
+    "normalize_steps": [
+      "nfkc",
+      "remove_format_chars",
+      "remove_diacritics",
+      "unify_alef",
+      "unify_persian_letters",
+      "normalize_digits",
+      "lowercase_latin",
+      "strip_punctuation",
+      "collapse_whitespace"
+    ],
+    "cer_include_spaces": false,
+    "raw": {
+      "n_scored": 731,
+      "n_skipped_empty_ref": 0,
+      "wer": 112.31220552938039,
+      "cer": 85.24275125124068,
+      "word_substitutions": 7118,
+      "word_deletions": 2858,
+      "word_insertions": 2658,
+      "ref_words": 11249,
+      "char_substitutions": 17298,
+      "char_deletions": 11849,
+      "char_insertions": 11218,
+      "ref_chars": 47353
+    },
+    "normalized": {
+      "n_scored": 731,
+      "n_skipped_empty_ref": 0,
+      "wer": 110.9876433460752,
+      "cer": 83.66946128017233,
+      "word_substitutions": 7018,
+      "word_deletions": 2860,
+      "word_insertions": 2607,
+      "ref_words": 11249,
+      "char_substitutions": 16564,
+      "char_deletions": 12050,
+      "char_insertions": 11006,
+      "ref_chars": 47353
+    }
+  },
+  "script_breakdown": {
+    "jiwer_version": "4.0.0",
+    "normalize_steps": [
+      "nfkc",
+      "remove_format_chars",
+      "remove_diacritics",
+      "unify_alef",
+      "unify_persian_letters",
+      "normalize_digits",
+      "lowercase_latin",
+      "strip_punctuation",
+      "collapse_whitespace"
+    ],
+    "n_missing_hyp": 0,
+    "n_scored": 731,
+    "n_skipped_empty_ref": 0,
+    "ref_tokens": {
+      "arabic": {
+        "n": 8503,
+        "correct": 1349,
+        "substituted": 5134,
+        "deleted": 2020,
+        "inserted": 2601,
+        "sub_del_rate": 84.13501117252734,
+        "ins_rate": 30.589203810419853
+      },
+      "latin": {
+        "n": 2746,
+        "correct": 22,
+        "substituted": 1884,
+        "deleted": 840,
+        "inserted": 3,
+        "sub_del_rate": 99.19883466860888,
+        "ins_rate": 0.10924981791697014
+      },
+      "other": {
+        "n": 0,
+        "correct": 0,
+        "substituted": 0,
+        "deleted": 0,
+        "inserted": 3,
+        "sub_del_rate": null,
+        "ins_rate": null
+      }
+    },
+    "insertions": {
+      "arabic": 2601,
+      "latin": 3,
+      "other": 3,
+      "total": 2607
+    }
+  }
+}

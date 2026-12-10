@@ -1,0 +1,91 @@
+{
+  "train": {
+    "join": {
+      "split": "train",
+      "transcription_rows": 15703,
+      "translation_rows": 15701,
+      "matched": 15701,
+      "transcription_only": 2,
+      "translation_only": 0,
+      "empty_transcription": 1,
+      "empty_translation": 9
+    },
+    "raw_key_matches": 9978,
+    "st_segments": 15692,
+    "dropped_from_transcriptions": 11,
+    "over_30s": 4,
+    "hours": 22.66,
+    "talks": 97,
+    "english_words": 247854,
+    "english_vocabulary": 11339,
+    "english_words_per_segment": {
+      "mean": 15.8,
+      "median": 12.0,
+      "max": 115
+    },
+    "english_per_tunisian_word": 1.205,
+    "refs_with_punctuation": 0
+  },
+  "dev": {
+    "join": {
+      "split": "dev",
+      "transcription_rows": 731,
+      "translation_rows": 731,
+      "matched": 731,
+      "transcription_only": 0,
+      "translation_only": 0,
+      "empty_transcription": 0,
+      "empty_translation": 1
+    },
+    "raw_key_matches": 570,
+    "st_segments": 730,
+    "dropped_from_transcriptions": 1,
+    "over_30s": 0,
+    "hours": 1.13,
+    "talks": 5,
+    "english_words": 13357,
+    "english_vocabulary": 1940,
+    "english_words_per_segment": {
+      "mean": 18.3,
+      "median": 16.0,
+      "max": 82
+    },
+    "english_per_tunisian_word": 1.188,
+    "refs_with_punctuation": 0,
+    "translations_also_in_train": {
+      "all": 20,
+      "at_least_5_words": 1
+    }
+  },
+  "test": {
+    "join": {
+      "split": "test",
+      "transcription_rows": 842,
+      "translation_rows": 842,
+      "matched": 842,
+      "transcription_only": 0,
+      "translation_only": 0,
+      "empty_transcription": 0,
+      "empty_translation": 1
+    },
+    "raw_key_matches": 668,
+    "st_segments": 841,
+    "dropped_from_transcriptions": 1,
+    "over_30s": 0,
+    "hours": 1.24,
+    "talks": 6,
+    "english_words": 13656,
+    "english_vocabulary": 1987,
+    "english_words_per_segment": {
+      "mean": 16.2,
+      "median": 14.0,
+      "max": 66
+    },
+    "english_per_tunisian_word": 1.154,
+    "refs_with_punctuation": 0,
+    "translations_also_in_train": {
+      "all": 28,
+      "at_least_5_words": 0
+    }
+  }
+}
