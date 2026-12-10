@@ -146,10 +146,10 @@ not in git):
 
 | Model | Folder | Training notebook in `colab/` | Weights |
 |---|---|---|---|
-| w2v-BERT 2.0 + CTC (best ASR) | `runs/w2vbert_ft/best` | `kaggle_w2vbert.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/notebook933f4ec074) |
-| NLLB-600M (translator of the best system) | `runs/nllb600m_ft/best` | `kaggle_nllb_ft_comet.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/notebook021eeb5883) |
-| Whisper-small, ASR | `runs/asr_ft/best` | `kaggle_train_both.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/run-6h) |
-| Whisper-small, end-to-end translation | `runs/st_ft/best` | `kaggle_train_both.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/run-6h) |
+| w2v-BERT 2.0 + CTC (best ASR) | `runs/w2vbert_ft/best` | `kaggle_w2vbert.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/tedxtn-w2v-bert-asr) |
+| NLLB-600M (translator of the best system) | `runs/nllb600m_ft/best` | `kaggle_nllb_ft_comet.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/tedxtn-nllb-translation) |
+| Whisper-small, ASR | `runs/asr_ft/best` | `kaggle_train_both.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/tedxtn-whisper-asr-and-st) |
+| Whisper-small, end-to-end translation | `runs/st_ft/best` | `kaggle_train_both.ipynb` | [Kaggle](https://www.kaggle.com/code/yassine2003/tedxtn-whisper-asr-and-st) |
 
 The first two are enough for our best system. The pretrained models they start from are public and download automatically from
 Hugging Face. The corpus audio is never included (see [Data and license](#data-and-license)).
