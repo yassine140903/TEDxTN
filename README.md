@@ -10,7 +10,8 @@ French code-switching:
 2. **Speech translation (ST):** Tunisian audio → English text, end-to-end model against cascade (ASR, then text
    translation). Notebook [`02_Speech_to_Text_Translation.ipynb`](02_Speech_to_Text_Translation.ipynb).
 
-Both notebooks are in French and are the project's report. They read saved results: **no GPU, audio or download needed.**
+Both notebooks are in French and are the project's report. By default they read saved results: **no GPU, audio or download
+needed.**
 
 **Status:** both required tasks are complete. The optional extensions (text normalization as a task, dialect
 identification) were not done.
@@ -24,7 +25,21 @@ pip install -r requirements.txt
 jupyter lab        # or VS Code; if needed: pip install jupyterlab
 ```
 
-Open a notebook from the root of the repository and run all cells. Each one takes about a minute at most.
+Open the notebooks from the root of the repository and run all cells, **in this order**:
+
+1. `01_Tunisian_ASR.ipynb`: speech recognition;
+2. `02_Speech_to_Text_Translation.ipynb`: speech translation, whose cascades use the recognition models of notebook 01.
+
+This is the reading order. Each notebook also runs on its own, because it reads saved results; each takes about a minute at
+most.
+
+Both notebooks also show and explain the code that produced the results (section 4.8 in notebook 01, 4.7 in notebook 02).
+Two switches, **off by default**, control the parts that need more than the saved results:
+
+| Switch | When set to `True` | Needs |
+|---|---|---|
+| `RUN_TRAINING` | Downloads the data and reruns the training and inference; new results go to `runs/` | GPU, `requirements-train.txt`, several hours |
+| `RUN_DEMO` | Transcribes (notebook 01) or transcribes and translates (notebook 02) one audio file | Fine-tuned weights, `requirements-train.txt` |
 
 ## Results
 
@@ -104,8 +119,8 @@ Use `--task translate` for a translation run.
 | Path | Purpose |
 |---|---|
 | `01_Tunisian_ASR.ipynb`, `02_Speech_to_Text_Translation.ipynb` | The two report notebooks |
-| `src/` | Shared code the notebooks and scripts import: data loading, normalization, scoring, models, error analysis |
-| `scripts/` | Command-line steps: data, training, inference, scoring, analysis |
+| `src/` | Shared code the notebooks and scripts import: data loading, normalization, scoring, models, error analysis, demo |
+| `scripts/` | Command-line steps: data, training, inference, scoring, analysis, demo |
 | `colab/` | Notebooks that ran the GPU work on Kaggle |
 | `results/` | Every run's predictions, configuration and scores |
 | `tests/` | Unit tests for `src/` and the scripts |
@@ -121,6 +136,35 @@ Use `--task translate` for a translation run.
 
 Tests: `pip install pytest`, then `python -m pytest tests`. The tests of the training code are skipped unless `torch` and
 `requirements-train.txt` are installed.
+
+## Model weights
+
+The fine-tuned weights are too large for this repository, and **they are not publicly available at the moment**. They are in
+the outputs of our Kaggle notebooks: ask the authors for access, or retrain them with the steps below. Put each folder where
+training would write it (`runs/` is not in git):
+
+| Model | Folder | Training notebook in `colab/` |
+|---|---|---|
+| w2v-BERT 2.0 + CTC (best ASR) | `runs/w2vbert_ft/best` | `kaggle_w2vbert.ipynb` |
+| NLLB-600M (translator of the best system) | `runs/nllb600m_ft/best` | `kaggle_nllb_ft_comet.ipynb` |
+| Whisper-small, ASR | `runs/asr_ft/best` | `kaggle_train_both.ipynb` |
+| Whisper-small, end-to-end translation | `runs/st_ft/best` | `kaggle_train_both.ipynb` |
+
+The first two are enough for our best system. The pretrained models they start from are public and download automatically from
+Hugging Face. The corpus audio is never included (see [Data and license](#data-and-license)).
+
+## Demo: transcribe and translate one audio file
+
+With the first two weights in place, torch and `requirements-train.txt` installed:
+
+```
+python scripts/demo.py my_clip.wav                      # Tunisian transcription, then English translation
+python scripts/demo.py my_clip.wav --no-translation     # transcription only: needs only w2v-BERT
+```
+
+The clip must last 30 s at most. A 16 kHz mono 16-bit WAV works directly; other formats need `ffmpeg`. A GPU is optional. If
+something is missing, the program says what. The code path was tested with tiny random models; **the demo has not yet been run
+with the real weights**.
 
 ## Reproducing the experiments (GPU)
 
@@ -152,7 +196,8 @@ Kaggle dataset named `tedxtn-rebuilt-segments` (make it from the `--missing` ste
 - In the original run 3, the NLLB fine-tuning and COMET parts failed (out of memory, library conflict). Run 4 is the fixed
   version, and the one that counts for both.
 - `whisper_runs.ipynb` is an earlier manual version of run 1 for Colab; no reported result needs it.
-- Fine-tuned weights are not published (size). A rerun gives close but not necessarily identical scores.
+- To get the fine-tuned weights without retraining, see [Model weights](#model-weights). A rerun gives close but not necessarily
+  identical scores.
 
 The same steps as plain commands are in notebook 01 (section 4.7) and notebook 02 (section 4.6). Training recipes are the
 `RECIPE` block at the top of each `scripts/*_finetune.py`.
